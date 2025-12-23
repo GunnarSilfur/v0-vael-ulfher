@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ImageWithFallback } from "@/components/image-with-fallback"
 import { Mail, MapPin, Phone, Clock } from "lucide-react"
 import { useState } from "react"
 
@@ -31,23 +32,24 @@ export default function ContactPage() {
         {/* Hero */}
         <section className="relative py-32 overflow-hidden border-b border-border/40">
           <div className="absolute inset-0 z-0">
-            <img
+            <ImageWithFallback
               src="/viking-runestone-in-forest-landscape.jpg"
               alt="Contact us"
-              className="w-full h-full object-cover opacity-30"
+              fill
+              className="opacity-30"
             />
           </div>
 
-          <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Get in Touch</h1>
+          <div className="container relative z-10 px-4 mx-auto text-center">
+            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Contáctanos</h1>
             <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-2xl mx-auto">
-              Questions about our products or classes? We'd love to hear from you
+              ¿Preguntas sobre nuestros productos o clases? Nos encantaría saber de ti
             </p>
           </div>
         </section>
 
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container px-4 mx-auto">
             <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
               {/* Contact Form */}
               <div>

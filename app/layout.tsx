@@ -37,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
-      <body style={{ fontFamily: "var(--font-sans)" }}>
+    <html lang="es" className={`${cinzel.variable} ${inter.variable}`}>
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>

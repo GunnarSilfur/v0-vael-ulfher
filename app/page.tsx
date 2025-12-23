@@ -4,36 +4,35 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Sword, Gem, Wine, Shield, Hammer, Users } from "lucide-react"
 import Link from "next/link"
-import styles from "./page.module.css"
 
 export default function HomePage() {
   return (
-    <div className={styles.container}>
+    <div className="min-h-screen flex flex-col">
       <SiteHeader />
 
-      <main className={styles.main}>
+      <main className="flex-1">
         {/* Hero Section */}
-        <section className={styles.hero}>
-          <div className={styles.heroBackground}>
+        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-0 z-0">
             <img
               src="/cinematic-viking-longship-sailing-through-misty-fj.jpg"
               alt="Viking longship"
-              className={styles.heroImage}
+              className="w-full h-full object-cover"
             />
-            <div className={styles.heroOverlay} />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
           </div>
 
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>Forjado por el Norte</h1>
-            <p className={styles.heroSubtitle}>
+          <div className="container relative z-10 px-4 text-center">
+            <h1 className="text-6xl md:text-8xl font-serif font-bold text-balance mb-6">Forjado por el Norte</h1>
+            <p className="text-xl md:text-2xl text-muted-foreground text-balance mb-8 max-w-3xl mx-auto">
               La auténtica herencia vikinga se encuentra con la artesanía moderna. Descubre joyería, armas y tradiciones
               nórdicas.
             </p>
-            <div className={styles.heroButtons}>
-              <Button asChild size="lg">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="text-base">
                 <Link href="/shop">Explorar la Colección</Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="text-base bg-transparent">
                 <Link href="/combat">Entrena Como un Guerrero</Link>
               </Button>
             </div>
@@ -41,110 +40,134 @@ export default function HomePage() {
         </section>
 
         {/* Categories Grid */}
-        <section className={styles.categoriesSection}>
-          <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>El Mercado</h2>
-            <p className={styles.sectionSubtitle}>
+        <section className="py-20 bg-card">
+          <div className="container px-4">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-4">El Mercado</h2>
+            <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
               Cada pieza cuenta una historia de tradición antigua y artesanía magistral
             </p>
 
-            <div className={styles.categoriesGrid}>
-              <Link href="/shop?category=jewelry" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/norse-rune-pendant-necklace-on-stone.jpg" alt="Joyería Nórdica" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+              <Link href="/shop?category=jewelry" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/norse-rune-pendant-necklace-on-stone.jpg"
+                      alt="Joyería Nórdica"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Gem className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Joyería</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Gem className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Joyería</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Anillos, torques, colgantes y talismanes rúnicos elaborados con técnicas ancestrales
                     </p>
                   </div>
                 </Card>
               </Link>
 
-              <Link href="/shop?category=mead" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/traditional-mead-bottles-in-wooden-mead-hall.jpg" alt="Hidromiel" />
+              <Link href="/shop?category=mead" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/traditional-mead-bottles-in-wooden-mead-hall.jpg"
+                      alt="Hidromiel"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Wine className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Hidromiel</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Wine className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Hidromiel</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Vino de miel tradicional elaborado con recetas nórdicas ancestrales
                     </p>
                   </div>
                 </Card>
               </Link>
 
-              <Link href="/shop?category=weapons" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/hand-forged-viking-axe-and-knife-on-wooden-table.jpg" alt="Armas" />
+              <Link href="/shop?category=weapons" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/hand-forged-viking-axe-and-knife-on-wooden-table.jpg"
+                      alt="Armas"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Sword className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Armas</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Sword className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Armas</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Hachas, cuchillos y espadas forjadas a mano para coleccionistas y practicantes
                     </p>
                   </div>
                 </Card>
               </Link>
 
-              <Link href="/shop?category=leather" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/leather-viking-bracers-and-belt-with-norse-pattern.jpg" alt="Artículos de Cuero" />
+              <Link href="/shop?category=leather" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/leather-viking-bracers-and-belt-with-norse-pattern.jpg"
+                      alt="Artículos de Cuero"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Shield className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Artículos de Cuero</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Shield className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Artículos de Cuero</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Cinturones, brazaletes, bolsos y piezas de armadura hechas de cuero de calidad
                     </p>
                   </div>
                 </Card>
               </Link>
 
-              <Link href="/combat" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/viking-combat-training-sword-fighting.jpg" alt="Entrenamiento de Combate" />
+              <Link href="/combat" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/viking-combat-training-sword-fighting.jpg"
+                      alt="Entrenamiento de Combate"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Users className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Clases de Combate</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Users className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Clases de Combate</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Entrenamiento en HEMA, combate vikingo y esgrima medieval
                     </p>
                   </div>
                 </Card>
               </Link>
 
-              <Link href="/combat#workshops" className={styles.categoryLink}>
-                <Card className={styles.categoryCard}>
-                  <div className={styles.categoryImage}>
-                    <img src="/blacksmith-forging-viking-sword-workshop.jpg" alt="Talleres" />
+              <Link href="/combat#workshops" className="group">
+                <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
+                  <div className="aspect-[4/3] relative overflow-hidden">
+                    <img
+                      src="/blacksmith-forging-viking-sword-workshop.jpg"
+                      alt="Talleres"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <div className={styles.categoryContent}>
-                    <div className={styles.categoryHeader}>
-                      <Hammer className={styles.categoryIcon} />
-                      <h3 className={styles.categoryTitle}>Talleres</h3>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Hammer className="h-6 w-6 text-primary" />
+                      <h3 className="text-xl font-serif font-semibold">Talleres</h3>
                     </div>
-                    <p className={styles.categoryDescription}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
                       Aprende herrería, trabajo en cuero y oficios tradicionales
                     </p>
                   </div>
@@ -155,16 +178,16 @@ export default function HomePage() {
         </section>
 
         {/* Story Section */}
-        <section className={styles.storySection}>
-          <div className={styles.container}>
-            <div className={styles.storyGrid}>
+        <section className="py-20">
+          <div className="container px-4">
+            <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <div>
-                <h2 className={styles.storyTitle}>Elaborado por la Tradición</h2>
-                <p className={styles.storyText}>
+                <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Elaborado por la Tradición</h2>
+                <p className="text-muted-foreground text-lg leading-relaxed mb-4">
                   Honramos el legado del pueblo nórdico a través de la artesanía auténtica y la preservación cultural.
                   Cada pieza que creamos te conecta con un linaje milenario de guerreros, artesanos y exploradores.
                 </p>
-                <p className={styles.storyText}>
+                <p className="text-muted-foreground text-lg leading-relaxed mb-6">
                   Desde acero forjado a mano hasta recetas tradicionales de hidromiel, mantenemos los más altos
                   estándares de calidad mientras abrazamos la innovación moderna. Nuestro entrenamiento de combate da
                   vida a técnicas ancestrales para los practicantes de hoy.
@@ -173,20 +196,26 @@ export default function HomePage() {
                   <Link href="/about">Descubre Nuestra Historia</Link>
                 </Button>
               </div>
-              <div className={styles.storyImage}>
-                <img src="/viking-blacksmith-forging-metal-in-workshop-with-d.jpg" alt="Artesano en el trabajo" />
+              <div className="aspect-[4/3] rounded-lg overflow-hidden">
+                <img
+                  src="/viking-blacksmith-forging-metal-in-workshop-with-d.jpg"
+                  alt="Artesano en el trabajo"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </div>
         </section>
 
         {/* Featured Products */}
-        <section className={styles.featuredSection}>
-          <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>Tesoros Destacados</h2>
-            <p className={styles.sectionSubtitle}>Nuestras piezas más buscadas, cada una con su propia historia</p>
+        <section className="py-20 bg-card">
+          <div className="container px-4">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-4">Tesoros Destacados</h2>
+            <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
+              Nuestras piezas más buscadas, cada una con su propia historia
+            </p>
 
-            <div className={styles.featuredGrid}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
                 {
                   name: "Colgante Yggdrasil",
@@ -204,21 +233,25 @@ export default function HomePage() {
                   image: "/premium-mead-bottle-with-viking-label.jpg",
                 },
               ].map((product, i) => (
-                <Link key={i} href={`/product/${i + 1}`} className={styles.productLink}>
-                  <Card className={styles.productCard}>
-                    <div className={styles.productImage}>
-                      <img src={product.image || "/placeholder.svg"} alt={product.name} />
+                <Link key={i} href={`/product/${i + 1}`} className="group">
+                  <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
+                    <div className="aspect-[4/5] relative overflow-hidden">
+                      <img
+                        src={product.image || "/placeholder.svg"}
+                        alt={product.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
-                    <div className={styles.productContent}>
-                      <h3 className={styles.productName}>{product.name}</h3>
-                      <p className={styles.productPrice}>{product.price}</p>
+                    <div className="p-4">
+                      <h3 className="font-semibold mb-2">{product.name}</h3>
+                      <p className="text-primary font-semibold text-xl">{product.price}</p>
                     </div>
                   </Card>
                 </Link>
               ))}
             </div>
 
-            <div className={styles.featuredCta}>
+            <div className="text-center mt-12">
               <Button asChild size="lg">
                 <Link href="/shop">Ver Todos los Productos</Link>
               </Button>
