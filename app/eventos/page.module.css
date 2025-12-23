@@ -1,0 +1,414 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+}
+
+.main {
+  flex: 1;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 1));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 1rem;
+  max-width: 56rem;
+}
+
+.heroTitle {
+  font-size: 3rem;
+  font-family: var(--font-serif);
+  font-weight: bold;
+  color: var(--foreground);
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: var(--muted-foreground);
+  margin-bottom: 2rem;
+  text-wrap: balance;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heroButton {
+  font-size: 1rem;
+}
+
+/* Sections */
+.section {
+  padding: 5rem 0;
+}
+
+.sectionAlt {
+  padding: 5rem 0;
+  background-color: var(--card);
+}
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-family: var(--font-serif);
+  font-weight: bold;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+/* Eventos Destacados Grid */
+.eventosGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.eventoCard {
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.eventoCard:hover {
+  border-color: var(--primary);
+  opacity: 0.95;
+}
+
+.eventoImagen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.eventoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eventoCategoria {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+}
+
+.eventoContent {
+  padding: 1.5rem;
+}
+
+.eventoNombre {
+  font-size: 1.5rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+}
+
+.eventoDescripcion {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.eventoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.eventoInfoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.eventoIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.eventoFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.eventoPrecio {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Eventos List Grid */
+.eventosListGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.eventoListCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.eventoListCard:hover {
+  border-color: var(--primary);
+  opacity: 0.95;
+}
+
+.eventoListImagen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.eventoListImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eventoListContent {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.eventoListNombre {
+  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.eventoListDescripcion {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.eventoListInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.eventoListFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Eventos Recurrentes */
+.recurrentesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.recurrenteCard {
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.recurrenteCard:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.recurrenteIcono {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary);
+  border-radius: 50%;
+}
+
+.recurrenteIcon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary-foreground);
+}
+
+.recurrenteNombre {
+  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.recurrenteFrecuencia {
+  font-size: 0.875rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.recurrenteDescripcion {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.recurrenteButton {
+  margin: 0 auto;
+}
+
+/* CTA Section */
+.ctaSection {
+  padding: 5rem 0;
+  background-color: var(--background);
+}
+
+.ctaCard {
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--card) 0%, var(--muted) 100%);
+}
+
+.ctaContent {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-size: 2rem;
+  font-family: var(--font-serif);
+  font-weight: bold;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.ctaText {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 4.5rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 3rem;
+  }
+
+  .eventosListGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .eventoListCard {
+    flex-direction: row;
+  }
+
+  .eventoListImagen {
+    width: 40%;
+    flex-shrink: 0;
+  }
+
+  .recurrentesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ctaCard {
+    padding: 4rem 3rem;
+  }
+
+  .ctaTitle {
+    font-size: 2.5rem;
+  }
+}

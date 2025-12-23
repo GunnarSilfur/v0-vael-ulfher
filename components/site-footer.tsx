@@ -1,106 +1,86 @@
 import Link from "next/link"
+import styles from "./site-footer.module.css"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/40 bg-card">
-      <div className="container px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.grid}>
           <div>
-            <div className="text-2xl font-serif font-bold text-primary mb-4">NORÐR</div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Authentic Viking craftsmanship and Norse heritage for the modern warrior.
+            <div className={styles.logo}>VÆL ULFHER</div>
+            <p className={styles.description}>
+              Artesanía vikinga auténtica y herencia nórdica para el guerrero moderno.
             </p>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Shop</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className={styles.heading}>Tienda</h3>
+            <ul className={styles.list}>
               <li>
-                <Link
-                  href="/shop?category=jewelry"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Jewelry
+                <Link href="/shop?category=jewelry" className={styles.link}>
+                  Joyería
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/shop?category=mead"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Mead
+                <Link href="/shop?category=mead" className={styles.link}>
+                  Hidromiel
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/shop?category=weapons"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Weapons
+                <Link href="/shop?category=weapons" className={styles.link}>
+                  Armas
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/shop?category=leather"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Leather Goods
+                <Link href="/shop?category=leather" className={styles.link}>
+                  Artículos de Cuero
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Experience</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className={styles.heading}>Experiencia</h3>
+            <ul className={styles.list}>
               <li>
-                <Link href="/combat" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Combat Classes
+                <Link href="/combat" className={styles.link}>
+                  Clases de Combate
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/combat#workshops"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Workshops
+                <Link href="/combat#workshops" className={styles.link}>
+                  Talleres
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Our Story
+                <Link href="/about" className={styles.link}>
+                  Nuestra Historia
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Join the Clan</h3>
-            <p className="text-sm text-muted-foreground mb-4">Subscribe for exclusive offers and Norse wisdom.</p>
-            <form className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="flex-1 px-3 py-2 bg-input border border-border rounded text-sm"
-              />
-              <button className="px-4 py-2 bg-primary text-primary-foreground rounded text-sm font-medium hover:bg-primary/90 transition-colors">
-                Join
-              </button>
+            <h3 className={styles.heading}>Únete al Clan</h3>
+            <p className={styles.newsletterText}>Suscríbete para ofertas exclusivas y sabiduría nórdica.</p>
+            <form className={styles.form}>
+              <input type="email" placeholder="Tu correo electrónico" className={styles.input} />
+              <button className={styles.button}>Unirse</button>
             </form>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; 2025 NORÐR. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-foreground transition-colors">
-              Privacy
+        <div className={styles.bottom}>
+          <p>&copy; 2025 VÆL ULFHER. Todos los derechos reservados.</p>
+          <div className={styles.bottomLinks}>
+            <Link href="/privacy" className={styles.link}>
+              Privacidad
             </Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">
-              Terms
+            <Link href="/terms" className={styles.link}>
+              Términos
             </Link>
-            <Link href="/contact" className="hover:text-foreground transition-colors">
-              Contact
+            <Link href="/contact" className={styles.link}>
+              Contacto
             </Link>
           </div>
         </div>

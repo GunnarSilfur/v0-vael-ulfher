@@ -8,137 +8,137 @@ import { useState } from "react"
 import Link from "next/link"
 import { Filter } from "lucide-react"
 
-const CATEGORIES = ["all", "jewelry", "mead", "weapons", "leather"]
-const MATERIALS = ["all", "silver", "gold", "steel", "leather", "bronze"]
+const CATEGORIES = ["todos", "joyeria", "hidromiel", "armas", "cuero"]
+const MATERIALS = ["todos", "plata", "oro", "acero", "cuero", "bronce"]
 const PRICE_RANGES = [
-  { label: "All Prices", value: "all" },
-  { label: "Under $50", value: "0-50" },
+  { label: "Todos los Precios", value: "all" },
+  { label: "Menos de $50", value: "0-50" },
   { label: "$50 - $150", value: "50-150" },
   { label: "$150 - $300", value: "150-300" },
-  { label: "Over $300", value: "300+" },
+  { label: "Más de $300", value: "300+" },
 ]
 
 const PRODUCTS = [
   {
     id: 1,
-    name: "Yggdrasil Pendant",
+    name: "Colgante Yggdrasil",
     price: 89,
-    category: "jewelry",
-    material: "silver",
+    category: "joyeria",
+    material: "plata",
     image: "/norse-tree-of-life-pendant-silver-necklace.jpg",
     handmade: true,
   },
   {
     id: 2,
-    name: "Berserker Axe",
+    name: "Hacha Berserker",
     price: 349,
-    category: "weapons",
-    material: "steel",
+    category: "armas",
+    material: "acero",
     image: "/hand-forged-viking-bearded-axe-damascus-steel.jpg",
     handmade: true,
   },
   {
     id: 3,
-    name: "Odin's Mead",
+    name: "Hidromiel de Odín",
     price: 45,
-    category: "mead",
-    material: "honey",
+    category: "hidromiel",
+    material: "miel",
     image: "/premium-mead-bottle-with-viking-label.jpg",
     handmade: true,
   },
   {
     id: 4,
-    name: "Mjolnir Ring",
+    name: "Anillo Mjolnir",
     price: 129,
-    category: "jewelry",
-    material: "silver",
+    category: "joyeria",
+    material: "plata",
     image: "/thor-hammer-mjolnir-silver-ring.jpg",
     handmade: true,
   },
   {
     id: 5,
-    name: "Rune Bracer",
+    name: "Brazalete Rúnico",
     price: 75,
-    category: "leather",
-    material: "leather",
+    category: "cuero",
+    material: "cuero",
     image: "/leather-viking-bracer-with-carved-runes.jpg",
     handmade: true,
   },
   {
     id: 6,
-    name: "Seax Knife",
+    name: "Cuchillo Seax",
     price: 189,
-    category: "weapons",
-    material: "steel",
+    category: "armas",
+    material: "acero",
     image: "/viking-seax-knife-with-carved-handle.jpg",
     handmade: true,
   },
   {
     id: 7,
-    name: "Valkyrie Torc",
+    name: "Torques Valkyria",
     price: 249,
-    category: "jewelry",
-    material: "gold",
+    category: "joyeria",
+    material: "oro",
     image: "/norse-gold-torc-neck-ring.jpg",
     handmade: true,
   },
   {
     id: 8,
-    name: "Honey Mead Classic",
+    name: "Hidromiel Clásico",
     price: 38,
-    category: "mead",
-    material: "honey",
+    category: "hidromiel",
+    material: "miel",
     image: "/traditional-honey-mead-bottle.jpg",
     handmade: true,
   },
   {
     id: 9,
-    name: "Viking Belt",
+    name: "Cinturón Vikingo",
     price: 95,
-    category: "leather",
-    material: "leather",
+    category: "cuero",
+    material: "cuero",
     image: "/viking-leather-belt-with-bronze-buckle.jpg",
     handmade: true,
   },
   {
     id: 10,
-    name: "Valknut Pendant",
+    name: "Colgante Valknut",
     price: 79,
-    category: "jewelry",
-    material: "bronze",
+    category: "joyeria",
+    material: "bronce",
     image: "/valknut-bronze-pendant-necklace.jpg",
     handmade: true,
   },
   {
     id: 11,
-    name: "War Axe",
+    name: "Hacha de Guerra",
     price: 425,
-    category: "weapons",
-    material: "steel",
+    category: "armas",
+    material: "acero",
     image: "/viking-war-axe-hand-forged.jpg",
     handmade: true,
   },
   {
     id: 12,
-    name: "Spiced Mead",
+    name: "Hidromiel Especiado",
     price: 52,
-    category: "mead",
-    material: "honey",
+    category: "hidromiel",
+    material: "miel",
     image: "/spiced-mead-bottle-with-nordic-design.jpg",
     handmade: true,
   },
 ]
 
 export default function ShopPage() {
-  const [selectedCategory, setSelectedCategory] = useState("all")
-  const [selectedMaterial, setSelectedMaterial] = useState("all")
+  const [selectedCategory, setSelectedCategory] = useState("todos")
+  const [selectedMaterial, setSelectedMaterial] = useState("todos")
   const [selectedPrice, setSelectedPrice] = useState("all")
   const [handmadeOnly, setHandmadeOnly] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
 
   const filteredProducts = PRODUCTS.filter((product) => {
-    if (selectedCategory !== "all" && product.category !== selectedCategory) return false
-    if (selectedMaterial !== "all" && product.material !== selectedMaterial) return false
+    if (selectedCategory !== "todos" && product.category !== selectedCategory) return false
+    if (selectedMaterial !== "todos" && product.material !== selectedMaterial) return false
     if (handmadeOnly && !product.handmade) return false
 
     if (selectedPrice !== "all") {
@@ -166,9 +166,9 @@ export default function ShopPage() {
             />
           </div>
           <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">The Marketplace</h1>
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">El Mercado</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Discover authentic Viking treasures crafted by master artisans
+              Descubre auténticos tesoros vikingos elaborados por maestros artesanos
             </p>
           </div>
         </section>
@@ -180,7 +180,7 @@ export default function ShopPage() {
               <aside className="hidden lg:block w-64 flex-shrink-0">
                 <div className="sticky top-24 space-y-6">
                   <div>
-                    <h3 className="font-semibold mb-3">Category</h3>
+                    <h3 className="font-semibold mb-3">Categoría</h3>
                     <div className="space-y-2">
                       {CATEGORIES.map((cat) => (
                         <button
@@ -218,7 +218,7 @@ export default function ShopPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-semibold mb-3">Price Range</h3>
+                    <h3 className="font-semibold mb-3">Rango de Precio</h3>
                     <div className="space-y-2">
                       {PRICE_RANGES.map((range) => (
                         <button
@@ -244,7 +244,7 @@ export default function ShopPage() {
                         onChange={(e) => setHandmadeOnly(e.target.checked)}
                         className="rounded border-border"
                       />
-                      <span className="text-sm">Handmade Only</span>
+                      <span className="text-sm">Solo Hecho a Mano</span>
                     </label>
                   </div>
                 </div>
@@ -256,7 +256,7 @@ export default function ShopPage() {
                 <div className="lg:hidden mb-6">
                   <Button variant="outline" onClick={() => setShowFilters(!showFilters)} className="w-full">
                     <Filter className="h-4 w-4 mr-2" />
-                    {showFilters ? "Hide Filters" : "Show Filters"}
+                    {showFilters ? "Ocultar Filtros" : "Mostrar Filtros"}
                   </Button>
                 </div>
 
@@ -264,7 +264,7 @@ export default function ShopPage() {
                 {showFilters && (
                   <div className="lg:hidden mb-6 p-4 border border-border rounded space-y-6">
                     <div>
-                      <h3 className="font-semibold mb-3">Category</h3>
+                      <h3 className="font-semibold mb-3">Categoría</h3>
                       <div className="flex flex-wrap gap-2">
                         {CATEGORIES.map((cat) => (
                           <button
@@ -302,7 +302,7 @@ export default function ShopPage() {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold mb-3">Price Range</h3>
+                      <h3 className="font-semibold mb-3">Rango de Precio</h3>
                       <select
                         value={selectedPrice}
                         onChange={(e) => setSelectedPrice(e.target.value)}
@@ -323,7 +323,7 @@ export default function ShopPage() {
                         onChange={(e) => setHandmadeOnly(e.target.checked)}
                         className="rounded border-border"
                       />
-                      <span className="text-sm">Handmade Only</span>
+                      <span className="text-sm">Solo Hecho a Mano</span>
                     </label>
                   </div>
                 )}
@@ -331,7 +331,7 @@ export default function ShopPage() {
                 {/* Results Header */}
                 <div className="flex items-center justify-between mb-6">
                   <p className="text-muted-foreground">
-                    {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+                    {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
                   </p>
                 </div>
 
@@ -349,7 +349,7 @@ export default function ShopPage() {
                             />
                             {product.handmade && (
                               <div className="absolute top-3 right-3 px-2 py-1 bg-primary text-primary-foreground text-xs rounded">
-                                Handmade
+                                Hecho a Mano
                               </div>
                             )}
                           </div>
@@ -365,7 +365,7 @@ export default function ShopPage() {
                 ) : (
                   <div className="text-center py-12">
                     <p className="text-muted-foreground">
-                      No products match your filters. Try adjusting your selection.
+                      No hay productos que coincidan con tus filtros. Intenta ajustar tu selección.
                     </p>
                   </div>
                 )}

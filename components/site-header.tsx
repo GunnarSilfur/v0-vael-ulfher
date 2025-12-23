@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { useCartStore } from "@/lib/cart-store"
 import { CartSidebar } from "@/components/cart-sidebar"
+import styles from "./site-header.module.css"
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -14,91 +15,69 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="text-2xl font-serif font-bold text-primary">NORÐR</div>
+      <header className={styles.header}>
+        <div className={styles.container}>
+          <div className={styles.leftSection}>
+            <Link href="/" className={styles.logo}>
+              <div className={styles.logoText}>VÆL ULFHER</div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-6">
-              <Link
-                href="/shop"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Shop
+            <nav className={styles.desktopNav}>
+              <Link href="/shop" className={styles.navLink}>
+                Tienda
               </Link>
-              <Link
-                href="/combat"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Combat Training
+              <Link href="/combat" className={styles.navLink}>
+                Entrenamiento de Combate
               </Link>
-              <Link
-                href="/about"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                About
+              <Link href="/eventos" className={styles.navLink}>
+                Eventos
               </Link>
-              <Link
-                href="/contact"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Contact
+              <Link href="/about" className={styles.navLink}>
+                Nosotros
+              </Link>
+              <Link href="/contact" className={styles.navLink}>
+                Contacto
               </Link>
             </nav>
           </div>
 
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="relative" onClick={toggleCart}>
-              <ShoppingCart className="h-5 w-5" />
-              <span className="sr-only">Shopping cart</span>
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                  {totalItems}
-                </span>
-              )}
+          <div className={styles.rightSection}>
+            <Button variant="ghost" size="icon" className={styles.cartButton} onClick={toggleCart}>
+              <ShoppingCart className={styles.icon} />
+              <span className={styles.srOnly}>Carrito de compras</span>
+              {totalItems > 0 && <span className={styles.badge}>{totalItems}</span>}
             </Button>
 
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className={styles.mobileMenuButton}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="sr-only">Toggle menu</span>
+              {mobileMenuOpen ? <X className={styles.icon} /> : <Menu className={styles.icon} />}
+              <span className={styles.srOnly}>Abrir menú</span>
             </Button>
           </div>
         </div>
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur">
-            <nav className="container flex flex-col gap-4 px-4 py-4">
-              <Link
-                href="/shop"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Shop
+          <div className={styles.mobileMenu}>
+            <nav className={styles.mobileNav}>
+              <Link href="/shop" className={styles.navLink}>
+                Tienda
               </Link>
-              <Link
-                href="/combat"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Combat Training
+              <Link href="/combat" className={styles.navLink}>
+                Entrenamiento de Combate
               </Link>
-              <Link
-                href="/about"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                About
+              <Link href="/eventos" className={styles.navLink}>
+                Eventos
               </Link>
-              <Link
-                href="/contact"
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
-              >
-                Contact
+              <Link href="/about" className={styles.navLink}>
+                Nosotros
+              </Link>
+              <Link href="/contact" className={styles.navLink}>
+                Contacto
               </Link>
             </nav>
           </div>
