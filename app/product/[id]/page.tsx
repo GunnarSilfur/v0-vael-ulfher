@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { ImageErrorIcon } from "@/components/image-error-icon"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { ChevronLeft, ShoppingCart, AlertCircle } from "lucide-react"
 import { AgeVerificationModal } from "@/components/age-verification-modal"
@@ -118,14 +119,23 @@ const PRODUCT_DATA: Record<
   },
 }
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = PRODUCT_DATA[params.id]
+export default function ProductPage() {
+  const router = useRouter()
+  const [productId, setProductId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const id = window.location.pathname.split('/').pop()
+    setProductId(id || null)
+  }, [])
+
+  console.log("Rendering product page for ID:", productId)
+  const product = productId ? PRODUCT_DATA[productId] : null
   const [selectedImage, setSelectedImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [showAgeVerification, setShowAgeVerification] = useState(false)
   const [ageVerified, setAgeVerified] = useState(false)
   const { addItem, toggleCart } = useCartStore()
-
+  console.log("Product:", product)
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col">
