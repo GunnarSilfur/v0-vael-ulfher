@@ -1,0 +1,49 @@
+/* Created CSS module for card component */
+.card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  padding: 1.5rem 0;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.cardHeader {
+  display: grid;
+  grid-auto-rows: min-content;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+}
+
+.cardTitle {
+  line-height: 1;
+  font-weight: 600;
+}
+
+.cardDescription {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.cardAction {
+  grid-column-start: 2;
+  grid-row: span 2;
+  grid-row-start: 1;
+  align-self: start;
+  justify-self: end;
+}
+
+.cardContent {
+  padding: 0 1.5rem;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+}

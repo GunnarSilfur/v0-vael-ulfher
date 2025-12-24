@@ -1,7 +1,6 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Card } from "@/components/ui/card"
-import { ImageWithFallback } from "@/components/image-with-fallback"
 import { Shield, Hammer, Heart, Award } from "lucide-react"
 
 const VALUES = [
@@ -40,26 +39,25 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="relative py-32 overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <ImageWithFallback
+            <img
               src="/ancient-viking-settlement-longhouse-at-sunset.jpg"
               alt="Viking heritage"
-              fill
-              className="opacity-40"
+              className="w-full h-full object-cover opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
           </div>
 
-          <div className="container relative z-10 px-4 mx-auto text-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Nuestra Historia</h1>
+          <div className="container relative z-10 px-4 text-center">
+            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Our Story</h1>
             <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-3xl mx-auto">
-              Preservando el legado del Norte a través de artesanía auténtica y tradiciones culturales
+              Preserving the legacy of the North through authentic craftsmanship and cultural traditions
             </p>
           </div>
         </section>
 
         {/* Story */}
         <section className="py-20">
-          <div className="container px-4 mx-auto">
+          <div className="container px-4">
             <div className="max-w-4xl mx-auto space-y-8">
               <div>
                 <h2 className="text-3xl font-serif font-bold mb-4">Forged by Tradition</h2>
@@ -93,11 +91,11 @@ export default function AboutPage() {
 
         {/* Values */}
         <section className="py-20 bg-card">
-          <div className="container px-4 mx-auto">
-            <div className="text-center mb-12 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Nuestros Valores</h2>
-              <p className="text-muted-foreground">
-                Los principios que guían todo lo que creamos y cada experiencia que ofrecemos
+          <div className="container px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Our Values</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                The principles that guide everything we create and every experience we offer
               </p>
             </div>
 
@@ -117,13 +115,13 @@ export default function AboutPage() {
 
         {/* Craftsmen */}
         <section className="py-20">
-          <div className="container px-4 mx-auto">
+          <div className="container px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <div className="aspect-[4/5] relative overflow-hidden rounded">
-                <ImageWithFallback
+                <img
                   src="/master-craftsman-forging-viking-sword-in-workshop.jpg"
                   alt="Master craftsman"
-                  fill
+                  className="w-full h-full object-cover"
                 />
               </div>
 
@@ -147,9 +145,9 @@ export default function AboutPage() {
 
         {/* Timeline */}
         <section className="py-20 bg-card">
-          <div className="container px-4 mx-auto">
+          <div className="container px-4">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Nuestro Viaje</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Our Journey</h2>
             </div>
 
             <div className="max-w-3xl mx-auto space-y-8">

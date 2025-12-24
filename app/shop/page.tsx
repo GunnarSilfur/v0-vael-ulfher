@@ -4,7 +4,6 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { ImageWithFallback } from "@/components/image-with-fallback"
 import { useState } from "react"
 import Link from "next/link"
 import { Filter } from "lucide-react"
@@ -160,14 +159,13 @@ export default function ShopPage() {
         {/* Hero */}
         <section className="relative py-20 overflow-hidden border-b border-border/40">
           <div className="absolute inset-0 z-0">
-            <ImageWithFallback
+            <img
               src="/viking-marketplace-wooden-stalls-with-goods.jpg"
               alt="Viking marketplace"
-              fill
-              className="opacity-30"
+              className="w-full h-full object-cover opacity-30"
             />
           </div>
-          <div className="container relative z-10 px-4 mx-auto text-center">
+          <div className="container relative z-10 px-4 text-center">
             <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">El Mercado</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Descubre auténticos tesoros vikingos elaborados por maestros artesanos
@@ -176,7 +174,7 @@ export default function ShopPage() {
         </section>
 
         <section className="py-12">
-          <div className="container px-4 mx-auto">
+          <div className="container px-4">
             <div className="flex gap-8">
               {/* Filters Sidebar - Desktop */}
               <aside className="hidden lg:block w-64 flex-shrink-0">
@@ -344,11 +342,10 @@ export default function ShopPage() {
                       <Link key={product.id} href={`/product/${product.id}`} className="group">
                         <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
                           <div className="aspect-[4/5] relative overflow-hidden">
-                            <ImageWithFallback
+                            <img
                               src={product.image || "/placeholder.svg"}
                               alt={product.name}
-                              fill
-                              className="group-hover:scale-105 transition-transform duration-300"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                             {product.handmade && (
                               <div className="absolute top-3 right-3 px-2 py-1 bg-primary text-primary-foreground text-xs rounded">
