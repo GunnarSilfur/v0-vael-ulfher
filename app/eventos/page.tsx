@@ -1,9 +1,28 @@
+"use client"
+
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ImageErrorIcon } from "@/components/image-error-icon"
 import { Calendar, MapPin, Users, Sword, Flame } from "lucide-react"
 import styles from "./page.module.css"
+import { useState } from "react"
+
+// Componente para manejar imágenes con fallback a X
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [imageError, setImageError] = useState(false)
+
+  if (imageError) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center`}>
+        <ImageErrorIcon />
+      </div>
+    )
+  }
+
+  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+}
 
 const EVENTOS_PROXIMOS = [
   {
@@ -113,7 +132,7 @@ export default function EventosPage() {
         {/* Hero */}
         <section className={styles.hero}>
           <div className={styles.heroImage}>
-            <img
+            <ImageWithFallback
               src="/festival-vikingo-celebracion-hoguera-noche.jpg"
               alt="Festival vikingo"
               className={styles.heroImg}
@@ -146,7 +165,11 @@ export default function EventosPage() {
               {EVENTOS_PROXIMOS.filter((e) => e.destacado).map((evento, idx) => (
                 <Card key={idx} className={styles.eventoCard}>
                   <div className={styles.eventoImagen}>
-                    <img src={evento.imagen || "/placeholder.svg"} alt={evento.nombre} className={styles.eventoImg} />
+                    <ImageWithFallback
+                      src={evento.imagen || "/placeholder.svg"}
+                      alt={evento.nombre}
+                      className={styles.eventoImg}
+                    />
                     <div className={styles.eventoCategoria}>{evento.categoria}</div>
                   </div>
                   <div className={styles.eventoContent}>
@@ -190,7 +213,7 @@ export default function EventosPage() {
               {EVENTOS_PROXIMOS.filter((e) => !e.destacado).map((evento, idx) => (
                 <Card key={idx} className={styles.eventoListCard}>
                   <div className={styles.eventoListImagen}>
-                    <img
+                    <ImageWithFallback
                       src={evento.imagen || "/placeholder.svg"}
                       alt={evento.nombre}
                       className={styles.eventoListImg}

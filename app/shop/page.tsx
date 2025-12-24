@@ -4,9 +4,79 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { ImageErrorIcon } from "@/components/image-error-icon"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Filter } from "lucide-react"
+import { createClient } from '@supabase/supabase-js'
+
+// Tipo para los productos de Supabase
+interface Product {
+  id: number
+  name: string
+  price: number
+  img_url: string
+  title: string
+  subtitle: string
+  descriptcion: string
+  stock: number
+  created_at: string
+}
+
+// Hook personalizado para obtener productos de Supabase
+function useProducts() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const supabase = createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
+        )
+
+        let { data: Products, error } = await supabase
+          .from('Products')
+          .select('*')
+
+        if (error) {
+          setError(error.message)
+          console.error("Error fetching products:", error)
+        } else {
+          setProducts(Products || [])
+          console.log("Products data:", Products)
+        }
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : 'Error desconocido'
+        setError(errorMessage)
+        console.error("Error:", err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProducts()
+  }, [])
+
+  return { products, loading, error }
+}
+
+// Componente para manejar imágenes con fallback a X
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [imageError, setImageError] = useState(false)
+
+  if (imageError) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center`}>
+        <ImageErrorIcon />
+      </div>
+    )
+  }
+
+  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+}
 
 const CATEGORIES = ["todos", "joyeria", "hidromiel", "armas", "cuero"]
 const MATERIALS = ["todos", "plata", "oro", "acero", "cuero", "bronce"]
@@ -130,13 +200,25 @@ const PRODUCTS = [
 ]
 
 export default function ShopPage() {
+  const { products: supabaseProducts, loading, error } = useProducts()
   const [selectedCategory, setSelectedCategory] = useState("todos")
   const [selectedMaterial, setSelectedMaterial] = useState("todos")
   const [selectedPrice, setSelectedPrice] = useState("all")
   const [handmadeOnly, setHandmadeOnly] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
 
-  const filteredProducts = PRODUCTS.filter((product) => {
+  // Convertir productos de Supabase al formato esperado, usar datos locales si no hay conexión
+  const displayProducts = supabaseProducts.length > 0 ? supabaseProducts.map(p => ({
+    id: p.id,
+    name: p.name || p.title,
+    price: p.price,
+    category: "todos",
+    material: "todos",
+    image: p.img_url,
+    handmade: true,
+  })) : PRODUCTS
+
+  const filteredProducts = displayProducts.filter((product) => {
     if (selectedCategory !== "todos" && product.category !== selectedCategory) return false
     if (selectedMaterial !== "todos" && product.material !== selectedMaterial) return false
     if (handmadeOnly && !product.handmade) return false
@@ -154,7 +236,6 @@ export default function ShopPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
-
       <main className="flex-1">
         {/* Hero */}
         <section className="relative py-20 overflow-hidden border-b border-border/40">
@@ -177,101 +258,34 @@ export default function ShopPage() {
 
         <section className="py-12">
           <div className="container w-full max-w-screen-2xl mx-auto px-8">
-            <div className="flex gap-8">
-              {/* Filters Sidebar - Desktop */}
-              <aside className="hidden lg:block w-64 flex-shrink-0">
-                <div className="sticky top-24 space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-3">Categoría</h3>
-                    <div className="space-y-2">
-                      {CATEGORIES.map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => setSelectedCategory(cat)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedCategory === cat
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
-                        >
-                          {cat.charAt(0).toUpperCase() + cat.slice(1)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+            {/* Estado de carga y errores */}
+            {loading && (
+              <div className="text-center py-12">
+                <p className="text-muted-foreground">Cargando productos...</p>
+              </div>
+            )}
+            {error && (
+              <div className="text-center py-12 mb-6 p-4 bg-destructive/10 rounded">
+                <p className="text-destructive">Error al cargar los productos: {error}</p>
+                <p className="text-sm text-muted-foreground mt-2">Mostrando productos locales</p>
+              </div>
+            )}
 
-                  <div>
-                    <h3 className="font-semibold mb-3">Material</h3>
-                    <div className="space-y-2">
-                      {MATERIALS.map((mat) => (
-                        <button
-                          key={mat}
-                          onClick={() => setSelectedMaterial(mat)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedMaterial === mat
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
-                        >
-                          {mat.charAt(0).toUpperCase() + mat.slice(1)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold mb-3">Rango de Precio</h3>
-                    <div className="space-y-2">
-                      {PRICE_RANGES.map((range) => (
-                        <button
-                          key={range.value}
-                          onClick={() => setSelectedPrice(range.value)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedPrice === range.value
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
-                        >
-                          {range.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={handmadeOnly}
-                        onChange={(e) => setHandmadeOnly(e.target.checked)}
-                        className="rounded border-border"
-                      />
-                      <span className="text-sm">Solo Hecho a Mano</span>
-                    </label>
-                  </div>
-                </div>
-              </aside>
-
-              {/* Main Content */}
-              <div className="flex-1">
-                {/* Mobile Filter Toggle */}
-                <div className="lg:hidden mb-6">
-                  <Button variant="outline" onClick={() => setShowFilters(!showFilters)} className="w-full">
-                    <Filter className="h-4 w-4 mr-2" />
-                    {showFilters ? "Ocultar Filtros" : "Mostrar Filtros"}
-                  </Button>
-                </div>
-
-                {/* Mobile Filters */}
-                {showFilters && (
-                  <div className="lg:hidden mb-6 p-4 border border-border rounded space-y-6">
+            {!loading && (
+              <div className="flex gap-8">
+                {/* Filters Sidebar - Desktop */}
+                <aside className="hidden lg:block w-64 flex-shrink-0">
+                  <div className="sticky top-24 space-y-6">
                     <div>
                       <h3 className="font-semibold mb-3">Categoría</h3>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="space-y-2">
                         {CATEGORIES.map((cat) => (
                           <button
                             key={cat}
                             onClick={() => setSelectedCategory(cat)}
-                            className={`px-3 py-1 rounded text-sm transition-colors ${selectedCategory === cat
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedCategory === cat
                               ? "bg-primary text-primary-foreground"
-                              : "bg-muted text-muted-foreground"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
                               }`}
                           >
                             {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -282,14 +296,14 @@ export default function ShopPage() {
 
                     <div>
                       <h3 className="font-semibold mb-3">Material</h3>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="space-y-2">
                         {MATERIALS.map((mat) => (
                           <button
                             key={mat}
                             onClick={() => setSelectedMaterial(mat)}
-                            className={`px-3 py-1 rounded text-sm transition-colors ${selectedMaterial === mat
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedMaterial === mat
                               ? "bg-primary text-primary-foreground"
-                              : "bg-muted text-muted-foreground"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
                               }`}
                           >
                             {mat.charAt(0).toUpperCase() + mat.slice(1)}
@@ -300,74 +314,156 @@ export default function ShopPage() {
 
                     <div>
                       <h3 className="font-semibold mb-3">Rango de Precio</h3>
-                      <select
-                        value={selectedPrice}
-                        onChange={(e) => setSelectedPrice(e.target.value)}
-                        className="w-full px-3 py-2 bg-input border border-border rounded"
-                      >
+                      <div className="space-y-2">
                         {PRICE_RANGES.map((range) => (
-                          <option key={range.value} value={range.value}>
+                          <button
+                            key={range.value}
+                            onClick={() => setSelectedPrice(range.value)}
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedPrice === range.value
+                              ? "bg-primary text-primary-foreground"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                              }`}
+                          >
                             {range.label}
-                          </option>
+                          </button>
                         ))}
-                      </select>
+                      </div>
                     </div>
 
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={handmadeOnly}
-                        onChange={(e) => setHandmadeOnly(e.target.checked)}
-                        className="rounded border-border"
-                      />
-                      <span className="text-sm">Solo Hecho a Mano</span>
-                    </label>
+                    <div>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={handmadeOnly}
+                          onChange={(e) => setHandmadeOnly(e.target.checked)}
+                          className="rounded border-border"
+                        />
+                        <span className="text-sm">Solo Hecho a Mano</span>
+                      </label>
+                    </div>
                   </div>
-                )}
+                </aside>
 
-                {/* Results Header */}
-                <div className="flex items-center justify-between mb-6">
-                  <p className="text-muted-foreground">
-                    {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
-                  </p>
-                </div>
-
-                {/* Product Grid */}
-                {filteredProducts.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {filteredProducts.map((product) => (
-                      <Link key={product.id} href={`/product/${product.id}`} className="group">
-                        <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
-                          <div className="aspect-[4/5] relative overflow-hidden">
-                            <img
-                              src={product.image || "/placeholder.svg"}
-                              alt={product.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                            {product.handmade && (
-                              <div className="absolute top-3 right-3 px-2 py-1 bg-primary text-primary-foreground text-xs rounded">
-                                Hecho a Mano
-                              </div>
-                            )}
-                          </div>
-                          <div className="p-4">
-                            <h3 className="font-semibold mb-1">{product.name}</h3>
-                            <p className="text-sm text-muted-foreground mb-2 capitalize">{product.category}</p>
-                            <p className="text-primary font-semibold">${product.price}</p>
-                          </div>
-                        </Card>
-                      </Link>
-                    ))}
+                {/* Main Content */}
+                <div className="flex-1">
+                  {/* Mobile Filter Toggle */}
+                  <div className="lg:hidden mb-6">
+                    <Button variant="outline" onClick={() => setShowFilters(!showFilters)} className="w-full">
+                      <Filter className="h-4 w-4 mr-2" />
+                      {showFilters ? "Ocultar Filtros" : "Mostrar Filtros"}
+                    </Button>
                   </div>
-                ) : (
-                  <div className="text-center py-12">
+
+                  {/* Mobile Filters */}
+                  {showFilters && (
+                    <div className="lg:hidden mb-6 p-4 border border-border rounded space-y-6">
+                      <div>
+                        <h3 className="font-semibold mb-3">Categoría</h3>
+                        <div className="flex flex-wrap gap-2">
+                          {CATEGORIES.map((cat) => (
+                            <button
+                              key={cat}
+                              onClick={() => setSelectedCategory(cat)}
+                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedCategory === cat
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-muted text-muted-foreground"
+                                }`}
+                            >
+                              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h3 className="font-semibold mb-3">Material</h3>
+                        <div className="flex flex-wrap gap-2">
+                          {MATERIALS.map((mat) => (
+                            <button
+                              key={mat}
+                              onClick={() => setSelectedMaterial(mat)}
+                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedMaterial === mat
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-muted text-muted-foreground"
+                                }`}
+                            >
+                              {mat.charAt(0).toUpperCase() + mat.slice(1)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h3 className="font-semibold mb-3">Rango de Precio</h3>
+                        <select
+                          value={selectedPrice}
+                          onChange={(e) => setSelectedPrice(e.target.value)}
+                          className="w-full px-3 py-2 bg-input border border-border rounded"
+                        >
+                          {PRICE_RANGES.map((range) => (
+                            <option key={range.value} value={range.value}>
+                              {range.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={handmadeOnly}
+                          onChange={(e) => setHandmadeOnly(e.target.checked)}
+                          className="rounded border-border"
+                        />
+                        <span className="text-sm">Solo Hecho a Mano</span>
+                      </label>
+                    </div>
+                  )}
+
+                  {/* Results Header */}
+                  <div className="flex items-center justify-between mb-6">
                     <p className="text-muted-foreground">
-                      No hay productos que coincidan con tus filtros. Intenta ajustar tu selección.
+                      {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
                     </p>
                   </div>
-                )}
+
+                  {/* Product Grid */}
+                  {filteredProducts.length > 0 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                      {filteredProducts.map((product) => (
+                        <Link key={product.id} href={`/product/${product.id}`} className="group">
+                          <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
+                            <div className="aspect-[4/5] relative overflow-hidden">
+                              <ImageWithFallback
+                                src={product.image || "/placeholder.svg"}
+                                alt={product.name}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                              {product.handmade && (
+                                <div className="absolute top-3 right-3 px-2 py-1 bg-primary text-primary-foreground text-xs rounded">
+                                  Hecho a Mano
+                                </div>
+                              )}
+                            </div>
+                            <div className="p-4">
+                              <h3 className="font-semibold mb-1">{product.name}</h3>
+                              <p className="text-sm text-muted-foreground mb-2 capitalize">{product.category}</p>
+                              <p className="text-primary font-semibold">${product.price}</p>
+                            </div>
+                          </Card>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-12">
+                      <p className="text-muted-foreground">
+                        No hay productos que coincidan con tus filtros. Intenta ajustar tu selección.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
       </main>

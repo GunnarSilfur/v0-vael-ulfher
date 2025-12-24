@@ -1,9 +1,28 @@
+'use client'
+
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ImageErrorIcon } from "@/components/image-error-icon"
 import { Sword, Gem, Wine, Shield, Hammer, Users } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+
+// Componente para manejar imágenes con fallback a X
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [imageError, setImageError] = useState(false)
+
+  if (imageError) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center`}>
+        <ImageErrorIcon />
+      </div>
+    )
+  }
+
+  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+}
 
 export default function HomePage() {
   return (
@@ -14,7 +33,7 @@ export default function HomePage() {
         {/* Hero Section */}
         <section className="relative h-screen flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img
+            <ImageWithFallback
               src="/cinematic-viking-longship-sailing-through-misty-fj.jpg"
               alt="Viking longship"
               className="w-full h-full object-cover"
@@ -51,7 +70,7 @@ export default function HomePage() {
               <Link href="/shop?category=jewelry" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/norse-rune-pendant-necklace-on-stone.jpg"
                       alt="Joyería Nórdica"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -72,7 +91,7 @@ export default function HomePage() {
               <Link href="/shop?category=mead" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/traditional-mead-bottles-in-wooden-mead-hall.jpg"
                       alt="Hidromiel"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -93,7 +112,7 @@ export default function HomePage() {
               <Link href="/shop?category=weapons" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/hand-forged-viking-axe-and-knife-on-wooden-table.jpg"
                       alt="Armas"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -114,7 +133,7 @@ export default function HomePage() {
               <Link href="/shop?category=leather" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/leather-viking-bracers-and-belt-with-norse-pattern.jpg"
                       alt="Artículos de Cuero"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -135,7 +154,7 @@ export default function HomePage() {
               <Link href="/combat" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/viking-combat-training-sword-fighting.jpg"
                       alt="Entrenamiento de Combate"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -156,7 +175,7 @@ export default function HomePage() {
               <Link href="/combat#workshops" className="group">
                 <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300 h-full">
                   <div className="aspect-[4/3] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src="/blacksmith-forging-viking-sword-workshop.jpg"
                       alt="Talleres"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -197,7 +216,7 @@ export default function HomePage() {
                 </Button>
               </div>
               <div className="aspect-[4/3] rounded-lg overflow-hidden">
-                <img
+                <ImageWithFallback
                   src="/viking-blacksmith-forging-metal-in-workshop-with-d.jpg"
                   alt="Artesano en el trabajo"
                   className="w-full h-full object-cover"
@@ -236,7 +255,7 @@ export default function HomePage() {
                 <Link key={i} href={`/product/${i + 1}`} className="group">
                   <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
                     <div className="aspect-[4/5] relative overflow-hidden">
-                      <img
+                      <ImageWithFallback
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

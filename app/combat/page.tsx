@@ -1,9 +1,28 @@
+'use client'
+
+import { useState } from "react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ImageErrorIcon } from "@/components/image-error-icon"
 import { Users, Calendar, Clock, MapPin } from "lucide-react"
 import Link from "next/link"
+
+// Componente para manejar imágenes con fallback a X
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [imageError, setImageError] = useState(false)
+
+  if (imageError) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center`}>
+        <ImageErrorIcon />
+      </div>
+    )
+  }
+
+  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+}
 
 const CLASSES = [
   {
@@ -143,7 +162,7 @@ export default function CombatPage() {
               {CLASSES.map((cls, idx) => (
                 <Card key={idx} className="overflow-hidden hover:border-primary/50 transition-all duration-300">
                   <div className="aspect-[16/9] relative overflow-hidden">
-                    <img src={cls.image || "/placeholder.svg"} alt={cls.name} className="w-full h-full object-cover" />
+                    <ImageWithFallback src={cls.image || "/placeholder.svg"} alt={cls.name} className="w-full h-full object-cover" />
                     <div className="absolute top-3 left-3 px-3 py-1 bg-primary text-primary-foreground text-sm rounded">
                       {cls.level}
                     </div>
@@ -188,7 +207,7 @@ export default function CombatPage() {
               {INSTRUCTORS.map((instructor, idx) => (
                 <Card key={idx} className="overflow-hidden">
                   <div className="aspect-[3/4] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src={instructor.image || "/placeholder.svg"}
                       alt={instructor.name}
                       className="w-full h-full object-cover"
@@ -219,7 +238,7 @@ export default function CombatPage() {
               {WORKSHOPS.map((workshop, idx) => (
                 <Card key={idx} className="overflow-hidden hover:border-primary/50 transition-all duration-300">
                   <div className="aspect-[16/9] relative overflow-hidden">
-                    <img
+                    <ImageWithFallback
                       src={workshop.image || "/placeholder.svg"}
                       alt={workshop.name}
                       className="w-full h-full object-cover"

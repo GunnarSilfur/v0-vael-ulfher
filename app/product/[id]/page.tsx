@@ -4,11 +4,27 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ImageErrorIcon } from "@/components/image-error-icon"
 import { useState } from "react"
 import Link from "next/link"
 import { ChevronLeft, ShoppingCart, AlertCircle } from "lucide-react"
 import { AgeVerificationModal } from "@/components/age-verification-modal"
 import { useCartStore } from "@/lib/cart-store"
+
+// Componente para manejar imágenes con fallback a X
+function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [imageError, setImageError] = useState(false)
+
+  if (imageError) {
+    return (
+      <div className={`${className} bg-muted flex items-center justify-center`}>
+        <ImageErrorIcon />
+      </div>
+    )
+  }
+
+  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+}
 
 const PRODUCT_DATA: Record<
   string,
@@ -181,7 +197,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               {/* Images */}
               <div>
                 <div className="aspect-[4/5] rounded overflow-hidden mb-4">
-                  <img
+                  <ImageWithFallback
                     src={product.images[selectedImage] || "/placeholder.svg"}
                     alt={product.name}
                     className="w-full h-full object-cover"
@@ -195,7 +211,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                       className={`aspect-square rounded overflow-hidden border-2 transition-colors ${selectedImage === idx ? "border-primary" : "border-transparent"
                         }`}
                     >
-                      <img
+                      <ImageWithFallback
                         src={img || "/placeholder.svg"}
                         alt={`${product.name} vista ${idx + 1}`}
                         className="w-full h-full object-cover"
