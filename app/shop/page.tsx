@@ -161,20 +161,22 @@ export default function ShopPage() {
           <div className="absolute inset-0 z-0">
             <img
               src="/viking-marketplace-wooden-stalls-with-goods.jpg"
-              alt="Viking marketplace"
+              alt="Mercado vikingo"
               className="w-full h-full object-cover opacity-30"
             />
           </div>
-          <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">El Mercado</h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Descubre auténticos tesoros vikingos elaborados por maestros artesanos
-            </p>
+          <div className="relative z-10 flex items-center justify-center min-h-[300px]">
+            <div className="container px-4 text-center mx-auto">
+              <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">El Mercado</h1>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Descubre auténticos tesoros vikingos elaborados por maestros artesanos
+              </p>
+            </div>
           </div>
         </section>
 
         <section className="py-12">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="flex gap-8">
               {/* Filters Sidebar - Desktop */}
               <aside className="hidden lg:block w-64 flex-shrink-0">
@@ -186,11 +188,10 @@ export default function ShopPage() {
                         <button
                           key={cat}
                           onClick={() => setSelectedCategory(cat)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                            selectedCategory === cat
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                          }`}
+                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedCategory === cat
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                         >
                           {cat.charAt(0).toUpperCase() + cat.slice(1)}
                         </button>
@@ -205,11 +206,10 @@ export default function ShopPage() {
                         <button
                           key={mat}
                           onClick={() => setSelectedMaterial(mat)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                            selectedMaterial === mat
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                          }`}
+                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedMaterial === mat
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                         >
                           {mat.charAt(0).toUpperCase() + mat.slice(1)}
                         </button>
@@ -224,11 +224,10 @@ export default function ShopPage() {
                         <button
                           key={range.value}
                           onClick={() => setSelectedPrice(range.value)}
-                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                            selectedPrice === range.value
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                          }`}
+                          className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedPrice === range.value
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                         >
                           {range.label}
                         </button>
@@ -270,11 +269,10 @@ export default function ShopPage() {
                           <button
                             key={cat}
                             onClick={() => setSelectedCategory(cat)}
-                            className={`px-3 py-1 rounded text-sm transition-colors ${
-                              selectedCategory === cat
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                            }`}
+                            className={`px-3 py-1 rounded text-sm transition-colors ${selectedCategory === cat
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-muted text-muted-foreground"
+                              }`}
                           >
                             {cat.charAt(0).toUpperCase() + cat.slice(1)}
                           </button>
@@ -289,11 +287,10 @@ export default function ShopPage() {
                           <button
                             key={mat}
                             onClick={() => setSelectedMaterial(mat)}
-                            className={`px-3 py-1 rounded text-sm transition-colors ${
-                              selectedMaterial === mat
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                            }`}
+                            className={`px-3 py-1 rounded text-sm transition-colors ${selectedMaterial === mat
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-muted text-muted-foreground"
+                              }`}
                           >
                             {mat.charAt(0).toUpperCase() + mat.slice(1)}
                           </button>

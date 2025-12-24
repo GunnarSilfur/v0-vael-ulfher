@@ -33,30 +33,32 @@ export default function ContactPage() {
           <div className="absolute inset-0 z-0">
             <img
               src="/viking-runestone-in-forest-landscape.jpg"
-              alt="Contact us"
+              alt="Contáctanos"
               className="w-full h-full object-cover opacity-30"
             />
           </div>
 
-          <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Get in Touch</h1>
-            <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-2xl mx-auto">
-              Questions about our products or classes? We'd love to hear from you
-            </p>
+          <div className="relative z-10 flex items-center justify-center min-h-[400px]">
+            <div className="container px-4 text-center mx-auto">
+              <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Ponte en Contacto</h1>
+              <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-2xl mx-auto">
+                ¿Preguntas sobre nuestros productos o clases? Nos encantaría escucharte
+              </p>
+            </div>
           </div>
         </section>
 
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
               {/* Contact Form */}
               <div>
-                <h2 className="text-3xl font-serif font-bold mb-6">Send Us a Message</h2>
+                <h2 className="text-3xl font-serif font-bold mb-6">Envíanos un Mensaje</h2>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      Name
+                      Nombre
                     </label>
                     <input
                       id="name"
@@ -65,13 +67,13 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-3 bg-input border border-border rounded focus:outline-none focus:ring-2 focus:ring-ring"
-                      placeholder="Your name"
+                      placeholder="Tu nombre"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      Email
+                      Correo Electrónico
                     </label>
                     <input
                       id="email"
@@ -80,13 +82,13 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-3 bg-input border border-border rounded focus:outline-none focus:ring-2 focus:ring-ring"
-                      placeholder="your@email.com"
+                      placeholder="tu@correo.com"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                      Subject
+                      Asunto
                     </label>
                     <select
                       id="subject"
@@ -95,18 +97,18 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className="w-full px-4 py-3 bg-input border border-border rounded focus:outline-none focus:ring-2 focus:ring-ring"
                     >
-                      <option value="">Select a subject</option>
-                      <option value="products">Product Inquiry</option>
-                      <option value="classes">Combat Classes</option>
-                      <option value="workshops">Workshops</option>
-                      <option value="custom">Custom Order</option>
-                      <option value="other">Other</option>
+                      <option value="">Selecciona un asunto</option>
+                      <option value="products">Consulta de Productos</option>
+                      <option value="classes">Clases de Combate</option>
+                      <option value="workshops">Talleres</option>
+                      <option value="custom">Pedido Personalizado</option>
+                      <option value="other">Otro</option>
                     </select>
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium mb-2">
-                      Message
+                      Mensaje
                     </label>
                     <textarea
                       id="message"
@@ -115,12 +117,12 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-3 bg-input border border-border rounded focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                      placeholder="Tell us more about your inquiry..."
+                      placeholder="Cuéntanos más sobre tu consulta..."
                     />
                   </div>
 
                   <Button type="submit" size="lg" className="w-full">
-                    Send Message
+                    Enviar Mensaje
                   </Button>
                 </form>
               </div>
@@ -128,10 +130,10 @@ export default function ContactPage() {
               {/* Contact Info */}
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-3xl font-serif font-bold mb-6">Contact Information</h2>
+                  <h2 className="text-3xl font-serif font-bold mb-6">Información de Contacto</h2>
                   <p className="text-muted-foreground leading-relaxed mb-8">
-                    Whether you're interested in our products, want to join a class, or have questions about custom
-                    orders, we're here to help.
+                    Ya sea que estés interesado en nuestros productos, quieras unirte a una clase o tengas preguntas sobre pedidos
+                    personalizados, estamos aquí para ayudarte.
                   </p>
                 </div>
 
@@ -142,10 +144,10 @@ export default function ContactPage() {
                         <MapPin className="h-5 w-5 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Visit Us</h3>
-                        <p className="text-sm text-muted-foreground">Viking Heritage Hall</p>
+                        <h3 className="font-semibold mb-1">Visítanos</h3>
+                        <p className="text-sm text-muted-foreground">Sala de Herencia Vikinga</p>
                         <p className="text-sm text-muted-foreground">1234 Norse Way</p>
-                        <p className="text-sm text-muted-foreground">Uppsala, Sweden</p>
+                        <p className="text-sm text-muted-foreground">Uppsala, Suecia</p>
                       </div>
                     </div>
 
@@ -154,7 +156,7 @@ export default function ContactPage() {
                         <Mail className="h-5 w-5 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Email Us</h3>
+                        <h3 className="font-semibold mb-1">Envíanos un Correo</h3>
                         <p className="text-sm text-muted-foreground">info@nordr.com</p>
                         <p className="text-sm text-muted-foreground">shop@nordr.com</p>
                       </div>
@@ -165,9 +167,9 @@ export default function ContactPage() {
                         <Phone className="h-5 w-5 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Call Us</h3>
+                        <h3 className="font-semibold mb-1">Llámanos</h3>
                         <p className="text-sm text-muted-foreground">+46 18 123 4567</p>
-                        <p className="text-sm text-muted-foreground">Mon-Fri: 9am-6pm CET</p>
+                        <p className="text-sm text-muted-foreground">Lun-Vie: 9am-6pm CET</p>
                       </div>
                     </div>
 
@@ -176,20 +178,20 @@ export default function ContactPage() {
                         <Clock className="h-5 w-5 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Workshop Hours</h3>
-                        <p className="text-sm text-muted-foreground">Tuesday-Friday: 10am-7pm</p>
-                        <p className="text-sm text-muted-foreground">Saturday: 9am-5pm</p>
-                        <p className="text-sm text-muted-foreground">Sunday-Monday: Closed</p>
+                        <h3 className="font-semibold mb-1">Horario de Taller</h3>
+                        <p className="text-sm text-muted-foreground">Martes-Viernes: 10am-7pm</p>
+                        <p className="text-sm text-muted-foreground">Sábado: 9am-5pm</p>
+                        <p className="text-sm text-muted-foreground">Domingo-Lunes: Cerrado</p>
                       </div>
                     </div>
                   </div>
                 </Card>
 
                 <Card className="p-6 bg-primary/5 border-primary/20">
-                  <h3 className="font-semibold mb-2">Custom Orders</h3>
+                  <h3 className="font-semibold mb-2">Pedidos Personalizados</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Interested in a custom piece? Our master craftsmen can create bespoke jewelry, weapons, or leather
-                    goods tailored to your specifications. Contact us to discuss your vision.
+                    ¿Interesado en una pieza personalizada? Nuestros maestros artesanos pueden crear joyería, armas o artículos de cuero
+                    hechos a medida según tus especificaciones. Contáctanos para discutir tu visión.
                   </p>
                 </Card>
               </div>

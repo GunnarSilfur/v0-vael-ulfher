@@ -7,43 +7,43 @@ import Link from "next/link"
 
 const CLASSES = [
   {
-    name: "Viking Combat Fundamentals",
-    level: "Beginner",
-    duration: "90 minutes",
+    name: "Fundamentos de Combate Vikingo",
+    level: "Principiante",
+    duration: "90 minutos",
     price: "$45",
-    schedule: "Tuesdays & Thursdays, 7:00 PM",
+    schedule: "Martes y Jueves, 19:00",
     description:
-      "Learn the basics of Viking-era fighting techniques including axe work, shield tactics, and historical combat stances.",
+      "Aprende los conceptos básicos de técnicas de combate de la era vikinga incluyendo trabajo con hachas, tácticas de escudo y posiciones de combate históricas.",
     image: "/viking-combat-beginner-class-shield-training.jpg",
   },
   {
-    name: "HEMA Longsword",
-    level: "Intermediate",
-    duration: "2 hours",
+    name: "HEMA Espada Larga",
+    level: "Intermedio",
+    duration: "2 horas",
     price: "$55",
-    schedule: "Wednesdays & Saturdays, 6:00 PM",
+    schedule: "Miércoles y Sábados, 18:00",
     description:
-      "Historical European Martial Arts longsword techniques based on medieval fighting manuals and treatises.",
+      "Técnicas de Artes Marciales Históricas Europeas basadas en manuales de combate medieval y tratados antiguos.",
     image: "/hema-longsword-sparring-training.jpg",
   },
   {
-    name: "Axe & Shield Warfare",
-    level: "Intermediate",
-    duration: "90 minutes",
+    name: "Combate con Hacha y Escudo",
+    level: "Intermedio",
+    duration: "90 minutos",
     price: "$50",
-    schedule: "Mondays & Fridays, 7:30 PM",
+    schedule: "Lunes y Viernes, 19:30",
     description:
-      "Master the iconic Viking fighting style combining bearded axe and round shield in authentic combat scenarios.",
+      "Domina el icónico estilo de combate vikingo combinando hacha barbada y escudo redondo en escenarios de combate auténticos.",
     image: "/viking-axe-shield-combat-training.jpg",
   },
   {
-    name: "Medieval Swordsmanship",
-    level: "All Levels",
-    duration: "2 hours",
+    name: "Esgrima Medieval",
+    level: "Todos los Niveles",
+    duration: "2 horas",
     price: "$55",
-    schedule: "Saturdays, 10:00 AM",
+    schedule: "Sábados, 10:00",
     description:
-      "Comprehensive sword training covering arming sword, messer, and saber techniques from various medieval traditions.",
+      "Entrenamiento integral de espada cubriendo espada de armar, messer y técnicas de sable de varias tradiciones medievales.",
     image: "/medieval-sword-combat-class.jpg",
   },
 ]
@@ -51,52 +51,52 @@ const CLASSES = [
 const INSTRUCTORS = [
   {
     name: "Erik Thorsson",
-    title: "Head Instructor - Viking Combat",
-    bio: "20+ years of historical combat experience with certifications in HEMA and Viking-era martial arts. Former competitive fighter in international tournaments.",
+    title: "Instructor Principal - Combate Vikingo",
+    bio: "Más de 20 años de experiencia en combate histórico con certificaciones en HEMA y artes marciales de era vikinga. Luchador competitivo anterior en torneos internacionales.",
     image: "/instructor-erik-viking-warrior.jpg",
   },
   {
     name: "Astrid Halvorsen",
-    title: "HEMA Specialist",
-    bio: "Master instructor in Historical European Martial Arts. PhD in medieval history with focus on combat treatises. 15 years teaching experience.",
+    title: "Especialista HEMA",
+    bio: "Instructora maestra en Artes Marciales Históricas Europeas. Doctorado en historia medieval con enfoque en tratados de combate. 15 años de experiencia docente.",
     image: "/instructor-astrid-female-warrior.jpg",
   },
   {
     name: "Magnus Andersen",
-    title: "Weapons Master",
-    bio: "Expert blacksmith and combat instructor. Specializes in historically accurate weapons training and traditional forging techniques.",
+    title: "Maestro de Armas",
+    bio: "Herrero experto e instructor de combate. Especializado en entrenamiento de armas históricamente precisas y técnicas tradicionales de forja.",
     image: "/instructor-magnus-blacksmith.jpg",
   },
 ]
 
 const WORKSHOPS = [
   {
-    name: "Blacksmithing: Forge a Knife",
-    duration: "Full Day (8 hours)",
+    name: "Herrería: Forja un Cuchillo",
+    duration: "Día Completo (8 horas)",
     price: "$350",
     description:
-      "Learn traditional blacksmithing and forge your own Viking-style seax knife from raw steel under expert guidance.",
+      "Aprende herrería tradicional y forja tu propio cuchillo Seax estilo vikingo desde acero en bruto bajo supervisión experta.",
     image: "/blacksmith-workshop-forging-knife.jpg",
   },
   {
-    name: "Leatherworking: Craft a Belt",
-    duration: "4 hours",
+    name: "Trabajo en Cuero: Crea un Cinturón",
+    duration: "4 horas",
     price: "$125",
-    description: "Create your own medieval-style leather belt with hand-tooled designs and custom bronze buckle.",
+    description: "Crea tu propio cinturón de cuero estilo medieval con diseños grabados a mano y hebilla de bronce personalizada.",
     image: "/leatherworking-workshop-crafting-belt.jpg",
   },
   {
-    name: "Rune Carving & Norse Mythology",
-    duration: "3 hours",
+    name: "Talla de Runas y Mitología Nórdica",
+    duration: "3 horas",
     price: "$85",
-    description: "Learn the Elder Futhark runic alphabet, carve your own rune set, and explore Norse cosmology.",
+    description: "Aprende el alfabeto rúnico Elder Futhark, talla tu propio conjunto de runas y explora la cosmología nórdica.",
     image: "/rune-carving-workshop-elder-futhark.jpg",
   },
   {
-    name: "Shield Painting & Decoration",
-    duration: "4 hours",
+    name: "Pintura de Escudos y Decoración",
+    duration: "4 horas",
     price: "$115",
-    description: "Design and paint your own Viking round shield with authentic patterns and historical techniques.",
+    description: "Diseña y pinta tu propio escudo redondo vikingo con patrones auténticos y técnicas históricas.",
     image: "/shield-painting-workshop-viking-designs.jpg",
   },
 ]
@@ -112,31 +112,30 @@ export default function CombatPage() {
           <div className="absolute inset-0 z-0">
             <img
               src="/viking-warriors-training-combat-in-forest.jpg"
-              alt="Combat training"
+              alt="Entrenamiento de combate"
               className="w-full h-full object-cover opacity-50"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/70 to-background" />
           </div>
 
           <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Train Like a Warrior</h1>
+            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Entrena Como un Guerrero</h1>
             <p className="text-xl md:text-2xl text-muted-foreground text-balance mb-8 max-w-2xl mx-auto">
-              Master historical combat techniques through HEMA, Viking warfare, and medieval martial arts
+              Domina técnicas de combate históricas a través de HEMA, combate vikingo y artes marciales medievales
             </p>
             <Button asChild size="lg" className="text-base">
-              <Link href="#classes">View Class Schedule</Link>
+              <Link href="#classes">Ver Horario de Clases</Link>
             </Button>
           </div>
         </section>
 
         {/* Classes */}
         <section id="classes" className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Combat Classes</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Clases de Combate</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                From beginner to advanced, learn authentic historical fighting techniques in a safe, structured
-                environment
+                De principiante a avanzado, aprende auténticas técnicas de combate históricas en un ambiente seguro y estructurado
               </p>
             </div>
 
@@ -166,7 +165,7 @@ export default function CombatPage() {
 
                     <div className="flex items-center justify-between">
                       <span className="text-2xl font-semibold text-primary">{cls.price}</span>
-                      <Button>Book Class</Button>
+                      <Button>Reservar Clase</Button>
                     </div>
                   </div>
                 </Card>
@@ -177,11 +176,11 @@ export default function CombatPage() {
 
         {/* Instructors */}
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Meet Your Instructors</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Conoce a tus Instructores</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Learn from experienced masters who have dedicated their lives to historical martial arts
+                Aprende de maestros experimentados que han dedicado sus vidas a las artes marciales históricas
               </p>
             </div>
 
@@ -208,11 +207,11 @@ export default function CombatPage() {
 
         {/* Workshops */}
         <section id="workshops" className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Workshops & Experiences</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Talleres y Experiencias</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Immersive hands-on workshops where you create authentic Viking-era crafts and artifacts
+                Talleres inmersivos prácticos donde creas artesanías y artefactos auténticos de la era vikinga
               </p>
             </div>
 
@@ -237,7 +236,7 @@ export default function CombatPage() {
 
                     <div className="flex items-center justify-between">
                       <span className="text-2xl font-semibold text-primary">{workshop.price}</span>
-                      <Button>Reserve Spot</Button>
+                      <Button>Reservar Lugar</Button>
                     </div>
                   </div>
                 </Card>
@@ -248,44 +247,44 @@ export default function CombatPage() {
 
         {/* Info Section */}
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="max-w-4xl mx-auto">
               <Card className="p-8 md:p-12">
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
                       <MapPin className="h-6 w-6 text-primary" />
-                      <h3 className="text-xl font-semibold">Location</h3>
+                      <h3 className="text-xl font-semibold">Ubicación</h3>
                     </div>
-                    <p className="text-muted-foreground mb-2">Viking Heritage Training Hall</p>
+                    <p className="text-muted-foreground mb-2">Sala de Entrenamiento de Herencia Vikinga</p>
                     <p className="text-muted-foreground">1234 Norse Way</p>
-                    <p className="text-muted-foreground mb-4">Uppsala, Sweden</p>
+                    <p className="text-muted-foreground mb-4">Uppsala, Suecia</p>
                     <Button variant="outline" asChild>
-                      <Link href="/contact">Get Directions</Link>
+                      <Link href="/contact">Obtener Indicaciones</Link>
                     </Button>
                   </div>
 
                   <div>
                     <div className="flex items-center gap-3 mb-4">
                       <Users className="h-6 w-6 text-primary" />
-                      <h3 className="text-xl font-semibold">What to Bring</h3>
+                      <h3 className="text-xl font-semibold">Qué Traer</h3>
                     </div>
                     <ul className="space-y-2 text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <span className="text-primary mt-1">•</span>
-                        <span>Comfortable athletic clothing</span>
+                        <span>Ropa atlética cómoda</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary mt-1">•</span>
-                        <span>Water bottle and towel</span>
+                        <span>Botella de agua y toalla</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary mt-1">•</span>
-                        <span>All training weapons provided</span>
+                        <span>Todo equipo de entrenamiento proporcionado</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-primary mt-1">•</span>
-                        <span>First class is free for new students</span>
+                        <span>Primera clase gratis para estudiantes nuevos</span>
                       </li>
                     </ul>
                   </div>

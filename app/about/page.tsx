@@ -6,27 +6,27 @@ import { Shield, Hammer, Heart, Award } from "lucide-react"
 const VALUES = [
   {
     icon: Shield,
-    title: "Authenticity",
+    title: "Autenticidad",
     description:
-      "Every piece is crafted using traditional methods and historically accurate techniques passed down through generations.",
+      "Cada pieza está elaborada usando métodos tradicionales y técnicas históricamente precisas transmitidas a través de generaciones.",
   },
   {
     icon: Hammer,
-    title: "Craftsmanship",
+    title: "Artesanía",
     description:
-      "Our artisans dedicate years to mastering their craft, ensuring each item meets the highest standards of quality.",
+      "Nuestros artesanos dedican años a dominar su oficio, asegurando que cada artículo cumpla con los más altos estándares de calidad.",
   },
   {
     icon: Heart,
-    title: "Heritage",
+    title: "Herencia",
     description:
-      "We honor Norse culture and Viking history by preserving ancient traditions and sharing them with the modern world.",
+      "Honramos la cultura nórdica e historia vikinga preservando tradiciones antiguas y compartiéndolas con el mundo moderno.",
   },
   {
     icon: Award,
-    title: "Excellence",
+    title: "Excelencia",
     description:
-      "From materials to execution, we never compromise on quality. Each piece is a testament to superior workmanship.",
+      "Desde los materiales hasta la ejecución, nunca comprometemos la calidad. Cada pieza es un testamento de la maestría superior.",
   },
 ]
 
@@ -41,48 +41,50 @@ export default function AboutPage() {
           <div className="absolute inset-0 z-0">
             <img
               src="/ancient-viking-settlement-longhouse-at-sunset.jpg"
-              alt="Viking heritage"
+              alt="Herencia vikinga"
               className="w-full h-full object-cover opacity-40"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
           </div>
 
-          <div className="container relative z-10 px-4 text-center">
-            <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Our Story</h1>
-            <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-3xl mx-auto">
-              Preserving the legacy of the North through authentic craftsmanship and cultural traditions
-            </p>
+          <div className="relative z-10 flex items-center justify-center min-h-[400px]">
+            <div className="container px-4 text-center mx-auto">
+              <h1 className="text-5xl md:text-7xl font-serif font-bold text-balance mb-6">Nuestra Historia</h1>
+              <p className="text-xl md:text-2xl text-muted-foreground text-balance max-w-3xl mx-auto">
+                Preservando el legado del Norte a través de artesanía auténtica y tradiciones culturales
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Story */}
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="max-w-4xl mx-auto space-y-8">
               <div>
-                <h2 className="text-3xl font-serif font-bold mb-4">Forged by Tradition</h2>
+                <h2 className="text-3xl font-serif font-bold mb-4">Forjado por la Tradición</h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  NORÐR was born from a deep reverence for Viking heritage and Norse mythology. What began as a small
-                  workshop in the fjords of Scandinavia has grown into a thriving community of artisans, historians, and
-                  martial artists dedicated to keeping ancient traditions alive.
+                  NORÐR nació de una profunda reverencia por la herencia vikinga y la mitología nórdica. Lo que comenzó como un pequeño
+                  taller en los fiordos de Escandinavia se ha convertido en una floreciente comunidad de artesanos, historiadores y
+                  artistas marciales dedicados a mantener vivas las tradiciones antiguas.
                 </p>
               </div>
 
               <div>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Every piece we create—from hand-forged weapons to intricately crafted jewelry—is made using techniques
-                  that date back over a thousand years. Our blacksmiths study archaeological finds and historical texts
-                  to ensure authenticity in every detail. Our mead follows recipes preserved in the Poetic Edda, and our
-                  leatherworkers use tools and methods unchanged since the Viking Age.
+                  Cada pieza que creamos—desde armas forjadas a mano hasta joyería intrincadamente elaborada—se hace usando técnicas
+                  que se remontan a más de mil años atrás. Nuestros herreros estudian hallazgos arqueológicos y textos históricos
+                  para asegurar autenticidad en cada detalle. Nuestro hidromiel sigue recetas preservadas en la Edda Poética, y nuestros
+                  trabajadores del cuero utilizan herramientas y métodos sin cambios desde la Era Vikinga.
                 </p>
               </div>
 
               <div>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  But we're more than just a marketplace. Through our combat training programs and cultural workshops,
-                  we invite you to experience Viking culture firsthand. Learn to wield an axe as the Norsemen did, forge
-                  your own blade in our smithy, or decode the mysteries of the runes. We believe that history is not
-                  just something to study—it's something to live.
+                  Pero somos más que solo un mercado. A través de nuestros programas de entrenamiento de combate y talleres culturales,
+                  te invitamos a experimentar la cultura vikinga de primera mano. Aprende a manejar un hacha como lo hicieron los nórdicos, forja
+                  tu propia espada en nuestra herrería, o descodifica los misterios de las runas. Creemos que la historia no es
+                  solo algo que estudiar—es algo que vivir.
                 </p>
               </div>
             </div>
@@ -91,11 +93,11 @@ export default function AboutPage() {
 
         {/* Values */}
         <section className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Our Values</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Nuestros Valores</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                The principles that guide everything we create and every experience we offer
+                Los principios que guían todo lo que creamos y cada experiencia que ofrecemos
               </p>
             </div>
 
@@ -115,28 +117,28 @@ export default function AboutPage() {
 
         {/* Craftsmen */}
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <div className="aspect-[4/5] relative overflow-hidden rounded">
                 <img
                   src="/master-craftsman-forging-viking-sword-in-workshop.jpg"
-                  alt="Master craftsman"
+                  alt="Maestro artesano"
                   className="w-full h-full object-cover"
                 />
               </div>
 
               <div>
-                <h2 className="text-4xl font-serif font-bold mb-6">Master Artisans</h2>
+                <h2 className="text-4xl font-serif font-bold mb-6">Maestros Artesanos</h2>
                 <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                  Our team of craftspeople represents over 150 years of combined experience. Each artisan has dedicated
-                  their life to mastering a specific craft—whether it's the art of pattern-welding Damascus steel, the
-                  delicate filigree work of Norse jewelry, or the ancient process of brewing traditional mead.
+                  Nuestro equipo de artesanos representa más de 150 años de experiencia combinada. Cada artesano ha dedicado
+                  su vida a dominar un oficio específico—ya sea el arte del tejido patrónico en acero Damasco, el delicado trabajo
+                  de filigrana de joyería nórdica, o el antiguo proceso de elaboración de hidromiel tradicional.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Many of our masters studied under fifth-generation craftspeople in Scandinavia, learning secrets and
-                  techniques that have been carefully preserved within families for centuries. When you purchase from
-                  NORÐR, you're not just buying a product—you're acquiring a piece of living history, touched by hands
-                  that carry forward an unbroken lineage of skill and knowledge.
+                  Muchos de nuestros maestros estudiaron bajo artesanos de quinta generación en Escandinavia, aprendiendo secretos y
+                  técnicas que han sido cuidadosamente preservados dentro de familias durante siglos. Cuando compras en
+                  NORÐR, no solo estás comprando un producto—estás adquiriendo un pedazo de historia viviente, tocado por manos
+                  que llevan adelante un linaje ininterrumpido de habilidad y conocimiento.
                 </p>
               </div>
             </div>
@@ -145,9 +147,9 @@ export default function AboutPage() {
 
         {/* Timeline */}
         <section className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Our Journey</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">Nuestro Viaje</h2>
             </div>
 
             <div className="max-w-3xl mx-auto space-y-8">
@@ -156,10 +158,9 @@ export default function AboutPage() {
                   <span className="text-2xl font-serif font-bold text-primary">2015</span>
                 </div>
                 <div className="flex-1 border-l-2 border-primary/30 pl-6 pb-8">
-                  <h3 className="text-xl font-semibold mb-2">The Beginning</h3>
+                  <h3 className="text-xl font-semibold mb-2">El Comienzo</h3>
                   <p className="text-muted-foreground">
-                    Founded in a small workshop in Uppsala, Sweden. Three blacksmiths with a shared passion for Viking
-                    history.
+                    Fundado en un pequeño taller en Upsala, Suecia. Tres herreros con una pasión compartida por la historia vikinga.
                   </p>
                 </div>
               </div>
@@ -169,10 +170,10 @@ export default function AboutPage() {
                   <span className="text-2xl font-serif font-bold text-primary">2017</span>
                 </div>
                 <div className="flex-1 border-l-2 border-primary/30 pl-6 pb-8">
-                  <h3 className="text-xl font-semibold mb-2">Expansion</h3>
+                  <h3 className="text-xl font-semibold mb-2">Expansión</h3>
                   <p className="text-muted-foreground">
-                    Added jewelry and leatherworking. Launched our first combat training program with HEMA-certified
-                    instructors.
+                    Agregamos joyería y trabajo en cuero. Lanzamos nuestro primer programa de entrenamiento de combate con
+                    instructores certificados en HEMA.
                   </p>
                 </div>
               </div>
@@ -182,10 +183,10 @@ export default function AboutPage() {
                   <span className="text-2xl font-serif font-bold text-primary">2020</span>
                 </div>
                 <div className="flex-1 border-l-2 border-primary/30 pl-6 pb-8">
-                  <h3 className="text-xl font-semibold mb-2">Mead Hall Opens</h3>
+                  <h3 className="text-xl font-semibold mb-2">Abre la Sala de Hidromiel</h3>
                   <p className="text-muted-foreground">
-                    Established our meadery using traditional Norse brewing methods. Began hosting cultural workshops
-                    and historical reenactments.
+                    Establecimos nuestra destilería usando métodos tradicionales de elaboración nórdica. Comenzamos a organizar talleres
+                    culturales y recreaciones históricas.
                   </p>
                 </div>
               </div>
@@ -195,10 +196,10 @@ export default function AboutPage() {
                   <span className="text-2xl font-serif font-bold text-primary">2025</span>
                 </div>
                 <div className="flex-1 pl-6">
-                  <h3 className="text-xl font-semibold mb-2">Global Community</h3>
+                  <h3 className="text-xl font-semibold mb-2">Comunidad Global</h3>
                   <p className="text-muted-foreground">
-                    Now serving warriors and history enthusiasts worldwide. Over 50 master artisans and instructors in
-                    our growing clan.
+                    Ahora servimos a guerreros y entusiastas de la historia en todo el mundo. Más de 50 maestros artesanos e instructores
+                    en nuestro clan en crecimiento.
                   </p>
                 </div>
               </div>

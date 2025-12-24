@@ -29,10 +29,10 @@ const PRODUCT_DATA: Record<
 > = {
   "1": {
     id: 1,
-    name: "Yggdrasil Pendant",
+    name: "Colgante Yggdrasil",
     price: 89,
-    category: "jewelry",
-    material: "Sterling Silver",
+    category: "joyeria",
+    material: "Plata de Ley",
     image: "/norse-tree-of-life-pendant-silver-necklace.jpg",
     images: [
       "/norse-tree-of-life-pendant-silver-necklace.jpg",
@@ -40,24 +40,24 @@ const PRODUCT_DATA: Record<
       "/yggdrasil-pendant-worn.jpg",
     ],
     description:
-      "A beautifully crafted sterling silver pendant depicting Yggdrasil, the World Tree from Norse mythology. Each intricate branch and root is hand-finished by master craftsmen.",
-    lore: "In Norse cosmology, Yggdrasil connects the nine realms and stands as the axis of existence. To wear this symbol is to carry the wisdom of the ages and the strength of the ancient gods.",
+      "Un hermoso colgante de plata de ley que representa a Yggdrasil, el Árbol del Mundo de la mitología nórdica. Cada rama y raíz intrincada está acabada a mano por maestros artesanos.",
+    lore: "En la cosmología nórdica, Yggdrasil conecta los nueve reinos y se erige como el eje de la existencia. Llevar este símbolo es portar la sabiduría de las edades y la fortaleza de los antiguos dioses.",
     specs: [
-      { label: "Material", value: "Sterling Silver (.925)" },
-      { label: "Dimensions", value: '1.5" x 1.2"' },
-      { label: "Chain Length", value: '24" adjustable' },
-      { label: "Weight", value: "12g" },
-      { label: "Origin", value: "Hand-forged in Scandinavia" },
+      { label: "Material", value: "Plata de Ley (.925)" },
+      { label: "Dimensiones", value: '1,5" x 1,2"' },
+      { label: "Largo de la cadena", value: '24" ajustable' },
+      { label: "Peso", value: "12g" },
+      { label: "Origen", value: "Forjado a mano en Escandinavia" },
     ],
     inStock: true,
     requiresAgeVerification: false,
   },
   "2": {
     id: 2,
-    name: "Berserker Axe",
+    name: "Hacha Berserker",
     price: 349,
-    category: "weapons",
-    material: "Damascus Steel",
+    category: "armas",
+    material: "Acero Damasco",
     image: "/hand-forged-viking-bearded-axe-damascus-steel.jpg",
     images: [
       "/hand-forged-viking-bearded-axe-damascus-steel.jpg",
@@ -65,37 +65,37 @@ const PRODUCT_DATA: Record<
       "/berserker-axe-full-view.jpg",
     ],
     description:
-      "A functional bearded axe forged from pattern-welded Damascus steel with a hand-carved oak handle. Suitable for both display and historical European martial arts practice.",
-    lore: "Named after the legendary Norse warriors who fought in a trance-like fury, this axe embodies the spirit of battle. Each fold of the Damascus steel contains the strength of fallen warriors.",
+      "Un hacha barbada funcional forjada con acero Damasco de tejido patrónico con empuñadura de roble tallada a mano. Adecuada tanto para exhibición como para práctica de artes marciales históricas europeas.",
+    lore: "Nombrada en honor a los legendarios guerreros nórdicos que luchaban en un frenesí de trance, esta hacha encarna el espíritu de la batalla. Cada pliegue del acero Damasco contiene la fortaleza de los guerreros caídos.",
     specs: [
-      { label: "Blade Material", value: "Damascus Steel (1095/15N20)" },
-      { label: "Handle", value: "Seasoned Oak with Leather Wrap" },
-      { label: "Blade Length", value: '7.5"' },
-      { label: "Total Length", value: '22"' },
-      { label: "Weight", value: "2.8 lbs" },
-      { label: "Edge", value: "Battle-ready sharpened" },
+      { label: "Material de la hoja", value: "Acero Damasco (1095/15N20)" },
+      { label: "Empuñadura", value: "Roble madurado con envoltura de cuero" },
+      { label: "Largo de la hoja", value: '7,5"' },
+      { label: "Largo total", value: '22"' },
+      { label: "Peso", value: "2,8 lbs" },
+      { label: "Filo", value: "Afilado listo para batalla" },
     ],
     inStock: true,
     requiresAgeVerification: false,
   },
   "3": {
     id: 3,
-    name: "Odin's Mead",
+    name: "Hidromiel de Odín",
     price: 45,
-    category: "mead",
-    material: "Honey Wine",
+    category: "hidromiel",
+    material: "Vino de Miel",
     image: "/premium-mead-bottle-with-viking-label.jpg",
     images: ["/premium-mead-bottle-with-viking-label.jpg", "/odins-mead-pouring.jpg", "/odins-mead-glass.jpg"],
     description:
-      "Premium honey wine crafted using traditional Norse methods. Made with wildflower honey, pure spring water, and aged in oak barrels for six months. 14% ABV. 750ml bottle.",
-    lore: "Legend tells of the Mead of Poetry, a mythical beverage that granted the gift of wisdom and eloquence. While we cannot promise divine inspiration, this mead honors that ancient tradition.",
+      "Vino de miel premium elaborado con métodos nórdicos tradicionales. Hecho con miel de flores silvestres, agua de manantial pura y envejecido en barriles de roble durante seis meses. 14% ABV. Botella de 750ml.",
+    lore: "La leyenda cuenta la historia del Hidromiel de la Poesía, una bebida mítica que otorgaba el don de la sabiduría y la elocuencia. Aunque no podemos prometer inspiración divina, este hidromiel honra esa tradición antigua.",
     specs: [
-      { label: "Type", value: "Traditional Sweet Mead" },
+      { label: "Tipo", value: "Hidromiel Tradicional Dulce" },
       { label: "Alcohol", value: "14% ABV" },
-      { label: "Volume", value: "750ml" },
-      { label: "Honey", value: "Wildflower, locally sourced" },
-      { label: "Aging", value: "6 months in oak" },
-      { label: "Serve", value: "Chilled or room temperature" },
+      { label: "Volumen", value: "750ml" },
+      { label: "Miel", value: "Flores silvestres, de origen local" },
+      { label: "Envejecimiento", value: "6 meses en roble" },
+      { label: "Servir", value: "Frío o a temperatura ambiente" },
     ],
     inStock: true,
     requiresAgeVerification: true,
@@ -116,9 +116,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <SiteHeader />
         <main className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">Product Not Found</h1>
+            <h1 className="text-2xl font-bold mb-4">Producto no encontrado</h1>
             <Button asChild>
-              <Link href="/shop">Return to Shop</Link>
+              <Link href="/shop">Volver a la Tienda</Link>
             </Button>
           </div>
         </main>
@@ -173,7 +173,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <Button asChild variant="ghost" className="mb-6">
               <Link href="/shop">
                 <ChevronLeft className="h-4 w-4 mr-2" />
-                Back to Shop
+                Volver a la Tienda
               </Link>
             </Button>
 
@@ -192,13 +192,12 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     <button
                       key={idx}
                       onClick={() => setSelectedImage(idx)}
-                      className={`aspect-square rounded overflow-hidden border-2 transition-colors ${
-                        selectedImage === idx ? "border-primary" : "border-transparent"
-                      }`}
+                      className={`aspect-square rounded overflow-hidden border-2 transition-colors ${selectedImage === idx ? "border-primary" : "border-transparent"
+                        }`}
                     >
                       <img
                         src={img || "/placeholder.svg"}
-                        alt={`${product.name} view ${idx + 1}`}
+                        alt={`${product.name} vista ${idx + 1}`}
                         className="w-full h-full object-cover"
                       />
                     </button>
@@ -217,8 +216,8 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     <div className="flex items-start gap-2 p-4 bg-destructive/10 border border-destructive/20 rounded mb-4">
                       <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-sm font-semibold text-destructive mb-1">Age Verification Required</p>
-                        <p className="text-sm text-destructive/80">You must be 21+ to purchase this product.</p>
+                        <p className="text-sm font-semibold text-destructive mb-1">Se requiere verificación de edad</p>
+                        <p className="text-sm text-destructive/80">Debe ser mayor de 21 años para comprar este producto.</p>
                       </div>
                     </div>
                   )}
@@ -228,13 +227,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
                 {/* Lore Section */}
                 <Card className="p-6 mb-6 bg-card/50 border-primary/20">
-                  <h3 className="font-serif font-semibold mb-2 text-primary">The Legend</h3>
+                  <h3 className="font-serif font-semibold mb-2 text-primary">La Leyenda</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground italic">{product.lore}</p>
                 </Card>
 
                 {/* Specifications */}
                 <div className="mb-6">
-                  <h3 className="font-semibold mb-3">Specifications</h3>
+                  <h3 className="font-semibold mb-3">Especificaciones</h3>
                   <div className="space-y-2">
                     {product.specs.map((spec, idx) => (
                       <div key={idx} className="flex justify-between text-sm py-2 border-b border-border/40">
@@ -265,11 +264,11 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     </div>
                     <Button size="lg" className="flex-1" onClick={handleAddToCart} disabled={!product.inStock}>
                       <ShoppingCart className="h-5 w-5 mr-2" />
-                      {product.inStock ? "Add to Cart" : "Out of Stock"}
+                      {product.inStock ? "Agregar al carrito" : "Agotado"}
                     </Button>
                   </div>
 
-                  {product.inStock && <p className="text-sm text-muted-foreground">In stock and ready to ship</p>}
+                  {product.inStock && <p className="text-sm text-muted-foreground">En stock y listo para enviar</p>}
                 </div>
               </div>
             </div>

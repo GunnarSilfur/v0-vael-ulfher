@@ -18,21 +18,21 @@ export function AgeVerificationModal({ onVerified, onCancel }: AgeVerificationMo
             <AlertCircle className="h-8 w-8 text-destructive" />
           </div>
 
-          <h2 className="text-2xl font-serif font-bold mb-2">Age Verification Required</h2>
+          <h2 className="text-2xl font-serif font-bold mb-2">Se requiere verificación de edad</h2>
           <p className="text-muted-foreground mb-6">
-            You must be 21 years of age or older to purchase alcoholic beverages.
+            Debe tener 21 años o más para comprar bebidas alcohólicas.
           </p>
 
           <p className="text-sm text-muted-foreground mb-8">
-            By clicking "I am 21 or older," you confirm that you meet the minimum age requirement.
+            Al hacer clic en "Tengo 21 años o más", confirma que cumple con el requisito de edad mínima.
           </p>
 
           <div className="flex flex-col gap-3 w-full">
             <Button size="lg" onClick={onVerified}>
-              I am 21 or Older
+              Tengo 21 años o más
             </Button>
             <Button size="lg" variant="outline" onClick={onCancel}>
-              I am Under 21
+              Tengo menos de 21 años
             </Button>
           </div>
         </div>

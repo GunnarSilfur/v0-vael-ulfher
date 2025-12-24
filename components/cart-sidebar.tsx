@@ -19,7 +19,7 @@ export function CartSidebar() {
       <div className="fixed right-0 top-0 h-full w-full sm:w-[400px] bg-card border-l border-border z-50 flex flex-col shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-serif font-bold">Your Cart</h2>
+          <h2 className="text-xl font-serif font-bold">Tu Carrito</h2>
           <Button variant="ghost" size="icon" onClick={toggleCart}>
             <X className="h-5 w-5" />
           </Button>
@@ -29,9 +29,9 @@ export function CartSidebar() {
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
             <ShoppingBag className="h-16 w-16 text-muted-foreground/50 mb-4" />
-            <p className="text-muted-foreground mb-2">Your cart is empty</p>
+            <p className="text-muted-foreground mb-2">Tu carrito está vacío</p>
             <Button variant="outline" onClick={toggleCart} asChild>
-              <Link href="/shop">Start Shopping</Link>
+              <Link href="/shop">Comenzar a comprar</Link>
             </Button>
           </div>
         ) : (
@@ -69,7 +69,7 @@ export function CartSidebar() {
                         onClick={() => removeItem(item.id)}
                         className="ml-auto text-sm text-muted-foreground hover:text-destructive transition-colors"
                       >
-                        Remove
+                        Eliminar
                       </button>
                     </div>
                   </div>
@@ -85,11 +85,11 @@ export function CartSidebar() {
               </div>
 
               <Button size="lg" className="w-full">
-                Proceed to Checkout
+                Proceder al Pago
               </Button>
 
               <Button variant="outline" size="lg" className="w-full bg-transparent" onClick={toggleCart} asChild>
-                <Link href="/shop">Continue Shopping</Link>
+                <Link href="/shop">Seguir Comprando</Link>
               </Button>
             </div>
           </>

@@ -41,7 +41,7 @@ export default function HomePage() {
 
         {/* Categories Grid */}
         <section className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-4">El Mercado</h2>
             <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
               Cada pieza cuenta una historia de tradición antigua y artesanía magistral
@@ -179,7 +179,7 @@ export default function HomePage() {
 
         {/* Story Section */}
         <section className="py-20">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <div>
                 <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Elaborado por la Tradición</h2>
@@ -209,7 +209,7 @@ export default function HomePage() {
 
         {/* Featured Products */}
         <section className="py-20 bg-card">
-          <div className="container px-4">
+          <div className="container w-full max-w-screen-2xl mx-auto px-8">
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-4">Tesoros Destacados</h2>
             <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
               Nuestras piezas más buscadas, cada una con su propia historia
