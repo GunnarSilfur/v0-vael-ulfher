@@ -52,6 +52,12 @@ export function SiteHeader() {
               >
                 Contacto
               </Link>
+              <Link
+                href="/perfil"
+                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+              >
+                Mi cuenta
+              </Link>
             </nav>
           </div>
 
@@ -111,6 +117,12 @@ export function SiteHeader() {
                 className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors py-2"
               >
                 Contacto
+              </Link>
+              <Link
+                href="/perfil"
+                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors py-2"
+              >
+                Mi cuenta
               </Link>
             </nav>
           </div>
