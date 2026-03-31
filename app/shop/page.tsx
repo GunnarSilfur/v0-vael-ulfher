@@ -8,8 +8,7 @@ import { ImageErrorIcon } from "@/components/image-error-icon"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Filter } from "lucide-react"
-import { createClient } from '@supabase/supabase-js'
-import { ProductCategory, ProductMaterial } from "@/lib/enums"
+import { createClient } from '@/lib/supabase/client'
 
 // Tipo para los productos de Supabase
 interface Product {
@@ -21,42 +20,7 @@ interface Product {
   subtitle: string
   descriptcion: string
   stock: number
-  category: string
-  material: string
   created_at: string
-}
-
-// Función para convertir string a ProductCategory
-function stringToCategory(value: string | null | undefined): ProductCategory {
-  if (!value) return ProductCategory.ALL
-  const categoryMap: Record<string, ProductCategory> = {
-    "todos": ProductCategory.ALL,
-    "equipo": ProductCategory.EQUIPMENT,
-    "joyería": ProductCategory.JEWELRY,
-    "jewelry": ProductCategory.JEWELRY,
-    "cuadernos": ProductCategory.NOTEBOOKS,
-    "hidromiel": ProductCategory.MEAD,
-  }
-  return categoryMap[value.toLowerCase()] || ProductCategory.ALL
-}
-
-// Función para convertir string a ProductMaterial
-function stringToMaterial(value: string | null | undefined): ProductMaterial {
-  if (!value) return ProductMaterial.ALL
-  const materialMap: Record<string, ProductMaterial> = {
-    "todos": ProductMaterial.ALL,
-    "plata": ProductMaterial.SILVER,
-    "silver": ProductMaterial.SILVER,
-    "oro": ProductMaterial.GOLD,
-    "gold": ProductMaterial.GOLD,
-    "acero": ProductMaterial.STEEL,
-    "steel": ProductMaterial.STEEL,
-    "cuero": ProductMaterial.LEATHER,
-    "leather": ProductMaterial.LEATHER,
-    "bronce": ProductMaterial.BRONZE,
-    "bronze": ProductMaterial.BRONZE,
-  }
-  return materialMap[value.toLowerCase()] || ProductMaterial.ALL
 }
 
 // Hook personalizado para obtener productos de Supabase
@@ -68,12 +32,9 @@ function useProducts() {
   useEffect(() => {
     async function fetchProducts() {
       try {
-        const supabase = createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-        )
+        const supabase = createClient()
 
-        let { data: Products, error } = await supabase
+        const { data: Products, error } = await supabase
           .from('Products')
           .select('*')
 
@@ -82,12 +43,11 @@ function useProducts() {
           console.error("Error fetching products:", error)
         } else {
           setProducts(Products || [])
-          console.log("Products data:", Products)
         }
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Error desconocido'
         setError(errorMessage)
-        console.error("Error:", err)
+        console.error("Error fetching products:", err)
       } finally {
         setLoading(false)
       }
@@ -114,35 +74,8 @@ function ImageWithFallback({ src, alt, className }: { src: string; alt: string; 
   return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
 }
 
-// Función helper para obtener etiquetas de categoría
-function getCategoryLabel(category: ProductCategory): string {
-  const labels: Record<ProductCategory, string> = {
-    [ProductCategory.ALL]: "Todas las Categorías",
-    [ProductCategory.EQUIPMENT]: "Equipamiento",
-    [ProductCategory.JEWELRY]: "Joyería",
-    [ProductCategory.NOTEBOOKS]: "Cuadernos",
-    [ProductCategory.MEAD]: "Hidromiel",
-  }
-  return labels[category] || category
-}
-
-// Función helper para obtener etiquetas de material
-function getMaterialLabel(material: ProductMaterial): string {
-  const labels: Record<ProductMaterial, string> = {
-    [ProductMaterial.ALL]: "Todos los Materiales",
-    [ProductMaterial.SILVER]: "Plata",
-    [ProductMaterial.GOLD]: "Oro",
-    [ProductMaterial.STEEL]: "Acero",
-    [ProductMaterial.LEATHER]: "Cuero",
-    [ProductMaterial.BRONZE]: "Bronce",
-  }
-  return labels[material] || material
-}
-
-// Constantes de categorías y materiales
-const CATEGORIES = Object.values(ProductCategory)
-const MATERIALS = Object.values(ProductMaterial)
-
+const CATEGORIES = ["todos", "joyeria", "hidromiel", "armas", "cuero"]
+const MATERIALS = ["todos", "plata", "oro", "acero", "cuero", "bronce"]
 const PRICE_RANGES = [
   { label: "Todos los Precios", value: "all" },
   { label: "Menos de $50", value: "0-50" },
@@ -151,28 +84,139 @@ const PRICE_RANGES = [
   { label: "Más de $300", value: "300+" },
 ]
 
+const PRODUCTS = [
+  {
+    id: 1,
+    name: "Colgante Yggdrasil",
+    price: 89,
+    category: "joyeria",
+    material: "plata",
+    image: "/norse-tree-of-life-pendant-silver-necklace.jpg",
+    handmade: true,
+  },
+  {
+    id: 2,
+    name: "Hacha Berserker",
+    price: 349,
+    category: "armas",
+    material: "acero",
+    image: "/hand-forged-viking-bearded-axe-damascus-steel.jpg",
+    handmade: true,
+  },
+  {
+    id: 3,
+    name: "Hidromiel de Odín",
+    price: 45,
+    category: "hidromiel",
+    material: "miel",
+    image: "/premium-mead-bottle-with-viking-label.jpg",
+    handmade: true,
+  },
+  {
+    id: 4,
+    name: "Anillo Mjolnir",
+    price: 129,
+    category: "joyeria",
+    material: "plata",
+    image: "/thor-hammer-mjolnir-silver-ring.jpg",
+    handmade: true,
+  },
+  {
+    id: 5,
+    name: "Brazalete Rúnico",
+    price: 75,
+    category: "cuero",
+    material: "cuero",
+    image: "/leather-viking-bracer-with-carved-runes.jpg",
+    handmade: true,
+  },
+  {
+    id: 6,
+    name: "Cuchillo Seax",
+    price: 189,
+    category: "armas",
+    material: "acero",
+    image: "/viking-seax-knife-with-carved-handle.jpg",
+    handmade: true,
+  },
+  {
+    id: 7,
+    name: "Torques Valkyria",
+    price: 249,
+    category: "joyeria",
+    material: "oro",
+    image: "/norse-gold-torc-neck-ring.jpg",
+    handmade: true,
+  },
+  {
+    id: 8,
+    name: "Hidromiel Clásico",
+    price: 38,
+    category: "hidromiel",
+    material: "miel",
+    image: "/traditional-honey-mead-bottle.jpg",
+    handmade: true,
+  },
+  {
+    id: 9,
+    name: "Cinturón Vikingo",
+    price: 95,
+    category: "cuero",
+    material: "cuero",
+    image: "/viking-leather-belt-with-bronze-buckle.jpg",
+    handmade: true,
+  },
+  {
+    id: 10,
+    name: "Colgante Valknut",
+    price: 79,
+    category: "joyeria",
+    material: "bronce",
+    image: "/valknut-bronze-pendant-necklace.jpg",
+    handmade: true,
+  },
+  {
+    id: 11,
+    name: "Hacha de Guerra",
+    price: 425,
+    category: "armas",
+    material: "acero",
+    image: "/viking-war-axe-hand-forged.jpg",
+    handmade: true,
+  },
+  {
+    id: 12,
+    name: "Hidromiel Especiado",
+    price: 52,
+    category: "hidromiel",
+    material: "miel",
+    image: "/spiced-mead-bottle-with-nordic-design.jpg",
+    handmade: true,
+  },
+]
+
 export default function ShopPage() {
   const { products: supabaseProducts, loading, error } = useProducts()
-  const [selectedCategory, setSelectedCategory] = useState<ProductCategory>(ProductCategory.ALL)
-  const [selectedMaterial, setSelectedMaterial] = useState<ProductMaterial>(ProductMaterial.ALL)
+  const [selectedCategory, setSelectedCategory] = useState("todos")
+  const [selectedMaterial, setSelectedMaterial] = useState("todos")
   const [selectedPrice, setSelectedPrice] = useState("all")
   const [handmadeOnly, setHandmadeOnly] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
 
-  // Convertir productos de Supabase al formato esperado
-  const displayProducts = supabaseProducts.map(p => ({
+  // Convertir productos de Supabase al formato esperado, usar datos locales si no hay conexión
+  const displayProducts = supabaseProducts.length > 0 ? supabaseProducts.map(p => ({
     id: p.id,
     name: p.name || p.title,
     price: p.price,
-    category: stringToCategory(p.category),
-    material: stringToMaterial(p.material),
+    category: "todos",
+    material: "todos",
     image: p.img_url,
     handmade: true,
-  }))
+  })) : PRODUCTS
 
   const filteredProducts = displayProducts.filter((product) => {
-    if (selectedCategory !== ProductCategory.ALL && product.category !== selectedCategory) return false
-    if (selectedMaterial !== ProductMaterial.ALL && product.material !== selectedMaterial) return false
+    if (selectedCategory !== "todos" && product.category !== selectedCategory) return false
+    if (selectedMaterial !== "todos" && product.material !== selectedMaterial) return false
     if (handmadeOnly && !product.handmade) return false
 
     if (selectedPrice !== "all") {
@@ -240,7 +284,7 @@ export default function ShopPage() {
                               : "text-muted-foreground hover:text-foreground hover:bg-muted"
                               }`}
                           >
-                            {getCategoryLabel(cat)}
+                            {cat.charAt(0).toUpperCase() + cat.slice(1)}
                           </button>
                         ))}
                       </div>
@@ -258,7 +302,7 @@ export default function ShopPage() {
                               : "text-muted-foreground hover:text-foreground hover:bg-muted"
                               }`}
                           >
-                            {getMaterialLabel(mat)}
+                            {mat.charAt(0).toUpperCase() + mat.slice(1)}
                           </button>
                         ))}
                       </div>
@@ -321,7 +365,7 @@ export default function ShopPage() {
                                 : "bg-muted text-muted-foreground"
                                 }`}
                             >
-                              {getCategoryLabel(cat)}
+                              {cat.charAt(0).toUpperCase() + cat.slice(1)}
                             </button>
                           ))}
                         </div>
@@ -339,7 +383,7 @@ export default function ShopPage() {
                                 : "bg-muted text-muted-foreground"
                                 }`}
                             >
-                              {getMaterialLabel(mat)}
+                              {mat.charAt(0).toUpperCase() + mat.slice(1)}
                             </button>
                           ))}
                         </div>
@@ -399,7 +443,7 @@ export default function ShopPage() {
                             </div>
                             <div className="p-4">
                               <h3 className="font-semibold mb-1">{product.name}</h3>
-                              <p className="text-sm text-muted-foreground mb-2 capitalize">{getCategoryLabel(product.category)}</p>
+                              <p className="text-sm text-muted-foreground mb-2 capitalize">{product.category}</p>
                               <p className="text-primary font-semibold">${product.price}</p>
                             </div>
                           </Card>

@@ -24,115 +24,102 @@ function ImageWithFallback({ src, alt, className }: { src: string; alt: string; 
   return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
 }
 
-// Función helper para validar si un evento está en el pasado
-function isEventPassed(eventDate: string): boolean {
-  const now = new Date()
-  const event = new Date(eventDate)
-  return event < now
-}
-
-const UPCOMING_EVENTS = [
+const EVENTOS_PROXIMOS = [
   {
-    name: "Festival de Invierno Vikingo",
-    startDate: "2025-12-24",
-    endDate: "2025-12-24",
-    location: "Valle de los Ancestros, Uppsala",
-    category: "Festival",
-    image: "/festival-vikingo-invierno-mercado-nevado.jpg",
-    description:
+    nombre: "Festival de Invierno Vikingo",
+    fecha: "15-17 de Diciembre, 2024",
+    ubicacion: "Valle de los Ancestros, Uppsala",
+    categoria: "Festival",
+    imagen: "/festival-vikingo-invierno-mercado-nevado.jpg",
+    descripcion:
       "Celebra el solsticio de invierno con tres días de festejos nórdicos: mercado artesanal, banquetes con hidromiel, música tradicional y recreaciones históricas.",
-    price: "€35 (Pase completo)",
-    capacity: "500 asistentes",
-    featured: true,
+    precio: "€35 (Pase completo)",
+    capacidad: "500 asistentes",
+    destacado: true,
   },
   {
-    name: "Torneo de Combate: Hachas y Escudos",
-    startDate: "2026-01-10",
-    endDate: "2026-01-10",
-    location: "Arena de Entrenamiento VÆL ULFHER",
-    category: "Competición",
-    image: "/torneo-combate-vikingo-arena.jpg",
-    description:
+    nombre: "Torneo de Combate: Hachas y Escudos",
+    fecha: "8 de Enero, 2025",
+    ubicacion: "Arena de Entrenamiento VÆL ULFHER",
+    categoria: "Competición",
+    imagen: "/torneo-combate-vikingo-arena.jpg",
+    descripcion:
       "Competición de combate histórico con hachas y escudos. Categorías principiante, intermedio y avanzado. Premios en oro y armas forjadas a mano.",
-    price: "€20 entrada / €50 participación",
-    capacity: "30 competidores, 200 espectadores",
-    featured: true,
+    precio: "€20 entrada / €50 participación",
+    capacidad: "30 competidores, 200 espectadores",
+    destacado: true,
   },
   {
-    name: "Noche de Sagas y Leyendas",
-    startDate: "2026-01-25",
-    endDate: "2026-01-25",
-    location: "Salón del Hidromiel",
-    category: "Cultural",
-    image: "/noche-sagas-vikingos-hoguera.jpg",
-    description:
+    nombre: "Noche de Sagas y Leyendas",
+    fecha: "20 de Enero, 2025",
+    ubicacion: "Salón del Hidromiel",
+    categoria: "Cultural",
+    imagen: "/noche-sagas-vikingos-hoguera.jpg",
+    descripcion:
       "Una noche íntima alrededor del fuego escuchando las antiguas sagas nórdicas narradas por expertos en mitología. Incluye degustación de hidromiel.",
-    price: "€25",
-    capacity: "60 asistentes",
-    featured: false,
+    precio: "€25",
+    capacidad: "60 asistentes",
+    destacado: false,
   },
   {
-    name: "Taller: Forja tu Propia Espada",
-    startDate: "2026-02-07",
-    endDate: "2026-02-08",
-    location: "Forja de Magnus",
-    category: "Taller",
-    image: "/taller-forja-espada-vikinga-fuego.jpg",
-    description:
+    nombre: "Taller: Forja tu Propia Espada",
+    fecha: "3-4 de Febrero, 2025",
+    ubicacion: "Forja de Magnus",
+    categoria: "Taller",
+    imagen: "/taller-forja-espada-vikinga-fuego.jpg",
+    descripcion:
       "Experiencia de dos días forjando tu propia espada vikinga desde el acero bruto. Aprende técnicas ancestrales de herrería con el maestro Magnus.",
-    price: "€450 (Incluye materiales)",
-    capacity: "8 participantes",
-    featured: true,
+    precio: "€450 (Incluye materiales)",
+    capacidad: "8 participantes",
+    destacado: true,
   },
   {
-    name: "Mercado Vikingo Primaveral",
-    startDate: "2026-03-20",
-    endDate: "2026-03-21",
-    location: "Plaza del Pueblo Antiguo",
-    category: "Mercado",
-    image: "/mercado-vikingo-primavera-tiendas.jpg",
-    description:
+    nombre: "Mercado Vikingo Primaveral",
+    fecha: "15-16 de Marzo, 2025",
+    ubicacion: "Plaza del Pueblo Antiguo",
+    categoria: "Mercado",
+    imagen: "/mercado-vikingo-primavera-tiendas.jpg",
+    descripcion:
       "Mercado tradicional con artesanos de toda Escandinavia. Joyería, armas, cuero, textiles, alimentos y más. Demostraciones en vivo de oficios antiguos.",
-    price: "Entrada gratuita",
-    capacity: "Ilimitado",
-    featured: false,
+    precio: "Entrada gratuita",
+    capacidad: "Ilimitado",
+    destacado: false,
   },
   {
-    name: "Ritual del Equinoccio de Primavera",
-    startDate: "2026-03-25",
-    endDate: "2026-03-25",
-    location: "Círculo de Piedras Sagradas",
-    category: "Ceremonia",
-    image: "/ritual-equinoccio-circulo-piedras.jpg",
-    description:
+    nombre: "Ritual del Equinoccio de Primavera",
+    fecha: "21 de Marzo, 2025",
+    ubicacion: "Círculo de Piedras Sagradas",
+    categoria: "Ceremonia",
+    imagen: "/ritual-equinoccio-circulo-piedras.jpg",
+    descripcion:
       "Celebración del renacimiento de la luz con rituales tradicionales nórdicos, ofrendas a los dioses y música ritual. Evento familiar y respetuoso.",
-    price: "€15",
-    capacity: "100 asistentes",
-    featured: false,
+    precio: "€15",
+    capacidad: "100 asistentes",
+    destacado: false,
   },
 ]
 
-const RECURRING_EVENTS = [
+const EVENTOS_RECURRENTES = [
   {
-    name: "Banquete de Guerreros",
-    frequency: "Primer viernes de cada mes",
-    description:
+    nombre: "Banquete de Guerreros",
+    frecuencia: "Primer viernes de cada mes",
+    descripcion:
       "Cena comunal estilo vikingo con hidromiel, carne asada y camaradería. Música en vivo y narración de historias.",
-    icon: Flame,
+    icono: Flame,
   },
   {
-    name: "Entrenamiento Abierto",
-    frequency: "Todos los domingos, 10:00-14:00",
-    description:
+    nombre: "Entrenamiento Abierto",
+    frecuencia: "Todos los domingos, 10:00-14:00",
+    descripcion:
       "Sesión de combate y entrenamiento abierta a todos los niveles. Trae tu propio equipo o usa el nuestro.",
-    icon: Sword,
+    icono: Sword,
   },
   {
-    name: "Círculo de Artesanos",
-    frequency: "Miércoles alternos, 18:00-21:00",
-    description:
+    nombre: "Círculo de Artesanos",
+    frecuencia: "Miércoles alternos, 18:00-21:00",
+    descripcion:
       "Reúnete con artesanos locales para compartir técnicas, trabajar en proyectos y aprender oficios antiguos.",
-    icon: Users,
+    icono: Users,
   },
 ]
 
@@ -175,37 +162,37 @@ export default function EventosPage() {
             </div>
 
             <div className={styles.eventosGrid}>
-              {UPCOMING_EVENTS.filter((e) => e.featured && !isEventPassed(e.startDate)).map((evento, idx) => (
+              {EVENTOS_PROXIMOS.filter((e) => e.destacado).map((evento, idx) => (
                 <Card key={idx} className={styles.eventoCard}>
                   <div className={styles.eventoImagen}>
                     <ImageWithFallback
-                      src={evento.image || "/placeholder.svg"}
-                      alt={evento.name}
+                      src={evento.imagen || "/placeholder.svg"}
+                      alt={evento.nombre}
                       className={styles.eventoImg}
                     />
-                    <div className={styles.eventoCategoria}>{evento.category}</div>
+                    <div className={styles.eventoCategoria}>{evento.categoria}</div>
                   </div>
                   <div className={styles.eventoContent}>
-                    <h3 className={styles.eventoNombre}>{evento.name}</h3>
-                    <p className={styles.eventoDescripcion}>{evento.description}</p>
+                    <h3 className={styles.eventoNombre}>{evento.nombre}</h3>
+                    <p className={styles.eventoDescripcion}>{evento.descripcion}</p>
 
                     <div className={styles.eventoInfo}>
                       <div className={styles.eventoInfoItem}>
                         <Calendar className={styles.eventoIcon} />
-                        <span>{evento.startDate}</span>
+                        <span>{evento.fecha}</span>
                       </div>
                       <div className={styles.eventoInfoItem}>
                         <MapPin className={styles.eventoIcon} />
-                        <span>{evento.location}</span>
+                        <span>{evento.ubicacion}</span>
                       </div>
                       <div className={styles.eventoInfoItem}>
                         <Users className={styles.eventoIcon} />
-                        <span>{evento.capacity}</span>
+                        <span>{evento.capacidad}</span>
                       </div>
                     </div>
 
                     <div className={styles.eventoFooter}>
-                      <span className={styles.eventoPrecio}>{evento.price}</span>
+                      <span className={styles.eventoPrecio}>{evento.precio}</span>
                       <Button>Reservar Ahora</Button>
                     </div>
                   </div>
@@ -223,33 +210,33 @@ export default function EventosPage() {
             </div>
 
             <div className={styles.eventosListGrid}>
-              {UPCOMING_EVENTS.filter((e) => !e.featured && !isEventPassed(e.startDate)).map((evento, idx) => (
+              {EVENTOS_PROXIMOS.filter((e) => !e.destacado).map((evento, idx) => (
                 <Card key={idx} className={styles.eventoListCard}>
                   <div className={styles.eventoListImagen}>
                     <ImageWithFallback
-                      src={evento.image || "/placeholder.svg"}
-                      alt={evento.name}
+                      src={evento.imagen || "/placeholder.svg"}
+                      alt={evento.nombre}
                       className={styles.eventoListImg}
                     />
-                    <div className={styles.eventoCategoria}>{evento.category}</div>
+                    <div className={styles.eventoCategoria}>{evento.categoria}</div>
                   </div>
                   <div className={styles.eventoListContent}>
-                    <h3 className={styles.eventoListNombre}>{evento.name}</h3>
-                    <p className={styles.eventoListDescripcion}>{evento.description}</p>
+                    <h3 className={styles.eventoListNombre}>{evento.nombre}</h3>
+                    <p className={styles.eventoListDescripcion}>{evento.descripcion}</p>
 
                     <div className={styles.eventoListInfo}>
                       <div className={styles.eventoInfoItem}>
                         <Calendar className={styles.eventoIcon} />
-                        <span>{evento.startDate}</span>
+                        <span>{evento.fecha}</span>
                       </div>
                       <div className={styles.eventoInfoItem}>
                         <MapPin className={styles.eventoIcon} />
-                        <span>{evento.location}</span>
+                        <span>{evento.ubicacion}</span>
                       </div>
                     </div>
 
                     <div className={styles.eventoListFooter}>
-                      <span className={styles.eventoPrecio}>{evento.price}</span>
+                      <span className={styles.eventoPrecio}>{evento.precio}</span>
                       <Button variant="outline">Más Info</Button>
                     </div>
                   </div>
@@ -270,72 +257,19 @@ export default function EventosPage() {
             </div>
 
             <div className={styles.recurrentesGrid}>
-              {RECURRING_EVENTS.map((evento, idx) => (
+              {EVENTOS_RECURRENTES.map((evento, idx) => (
                 <Card key={idx} className={styles.recurrenteCard}>
                   <div className={styles.recurrenteIcono}>
-                    <evento.icon className={styles.recurrenteIcon} />
+                    <evento.icono className={styles.recurrenteIcon} />
                   </div>
-                  <h3 className={styles.recurrenteNombre}>{evento.name}</h3>
-                  <p className={styles.recurrenteFrecuencia}>{evento.frequency}</p>
-                  <p className={styles.recurrenteDescripcion}>{evento.description}</p>
+                  <h3 className={styles.recurrenteNombre}>{evento.nombre}</h3>
+                  <p className={styles.recurrenteFrecuencia}>{evento.frecuencia}</p>
+                  <p className={styles.recurrenteDescripcion}>{evento.descripcion}</p>
                   <Button variant="outline" className={styles.recurrenteButton}>
                     Unirse
                   </Button>
                 </Card>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Eventos Pasados */}
-        <section className={styles.sectionAlt}>
-          <div className={styles.container}>
-            <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>Eventos Pasados</h2>
-              <p className={styles.sectionSubtitle}>
-                Revive los momentos memorables de nuestras celebraciones anteriores
-              </p>
-            </div>
-
-            <div className={styles.eventosListGrid}>
-              {UPCOMING_EVENTS.filter((e) => isEventPassed(e.startDate)).length > 0 ? (
-                UPCOMING_EVENTS.filter((e) => isEventPassed(e.startDate)).map((evento, idx) => (
-                  <Card key={idx} className={styles.eventoListCard}>
-                    <div className={styles.eventoListImagen}>
-                      <ImageWithFallback
-                        src={evento.image || "/placeholder.svg"}
-                        alt={evento.name}
-                        className={styles.eventoListImg}
-                      />
-                      <div className={styles.eventoCategoria}>Pasado</div>
-                    </div>
-                    <div className={styles.eventoListContent}>
-                      <h3 className={styles.eventoListNombre}>{evento.name}</h3>
-                      <p className={styles.eventoListDescripcion}>{evento.description}</p>
-
-                      <div className={styles.eventoListInfo}>
-                        <div className={styles.eventoInfoItem}>
-                          <Calendar className={styles.eventoIcon} />
-                          <span>{evento.startDate} - {evento.endDate}</span>
-                        </div>
-                        <div className={styles.eventoInfoItem}>
-                          <MapPin className={styles.eventoIcon} />
-                          <span>{evento.location}</span>
-                        </div>
-                      </div>
-
-                      <div className={styles.eventoListFooter}>
-                        <span className={styles.eventoPrecio}>{evento.price}</span>
-                        <Button variant="outline">Ver Galería</Button>
-                      </div>
-                    </div>
-                  </Card>
-                ))
-              ) : (
-                <div className={styles.noEventos}>
-                  <p>No hay eventos pasados registrados</p>
-                </div>
-              )}
             </div>
           </div>
         </section>

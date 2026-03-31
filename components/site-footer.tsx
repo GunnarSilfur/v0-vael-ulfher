@@ -95,6 +95,9 @@ export function SiteFooter() {
         <div className="mt-12 pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">&copy; 2025 VÆL ULFHER. Todos los derechos reservados.</p>
           <div className="flex gap-6">
+            <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Privacidad
+            </Link>
             <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Términos
             </Link>
