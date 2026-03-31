@@ -31,28 +31,21 @@ function useProducts() {
 
   useEffect(() => {
     async function fetchProducts() {
-      console.log("[v0] Starting fetchProducts")
       try {
         const supabase = createClient()
-        console.log("[v0] Supabase client created successfully")
 
         const { data: Products, error: queryError } = await supabase
           .from('Products')
           .select('*')
 
-        console.log("[v0] Query completed, data:", Products, "error:", queryError)
-
         if (queryError) {
           setError(queryError.message)
-          console.error("[v0] Supabase query error:", queryError)
         } else {
           setProducts(Products || [])
-          console.log("[v0] Products set:", Products?.length || 0, "items")
         }
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Error desconocido'
         setError(errorMessage)
-        console.error("[v0] Fetch products exception:", err)
       } finally {
         setLoading(false)
       }
