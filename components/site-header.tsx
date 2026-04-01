@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { useCartStore } from "@/lib/cart-store"
 import { CartSidebar } from "@/components/cart-sidebar"
+import { NavbarNotch } from "@/components/navbar-notch"
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -116,6 +117,7 @@ export function SiteHeader() {
           </div>
         )}
       </header>
+      <NavbarNotch depth={28} offsetX={36} />
 
       <CartSidebar />
     </>
