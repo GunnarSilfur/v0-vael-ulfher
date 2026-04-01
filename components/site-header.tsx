@@ -118,6 +118,7 @@ export function SiteHeader() {
         )}
 
         <NavbarNotch depth={28} offsetX={36} />
+
       </header>
 
       <CartSidebar />
