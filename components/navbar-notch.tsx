@@ -31,18 +31,13 @@ export function NavbarNotch({ depth = 32, offsetX = 32, className }: NavbarNotch
   const height = depth + 4
   const C = width / 2
 
-  // Polygon points for clip-path (percentage-based for the backdrop div)
-  // Must match the SVG path exactly
-  const clipPolygon =
+  // Triangle clip path for the center notch (only the inverted triangle)
+  const triangleClipPath =
     width > 0
       ? `polygon(
-          0% 0%,
           ${((C - offsetX) / width) * 100}% 0%,
           50% ${(depth / height) * 100}%,
-          ${((C + offsetX) / width) * 100}% 0%,
-          100% 0%,
-          100% 100%,
-          0% 100%
+          ${((C + offsetX) / width) * 100}% 0%
         )`
       : undefined
 
@@ -69,13 +64,13 @@ export function NavbarNotch({ depth = 32, offsetX = 32, className }: NavbarNotch
     >
       {width > 0 && (
         <>
-          {/* Backdrop blur layer clipped to notch shape */}
+          {/* Backdrop blur layer clipped to triangle notch */}
           <div
             className="absolute inset-0 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-            style={{ clipPath: clipPolygon }}
+            style={{ clipPath: triangleClipPath }}
           />
 
-          {/* SVG border stroke on top */}
+          {/* SVG border stroke */}
           <svg
             className="absolute inset-0"
             width={width}
@@ -84,8 +79,6 @@ export function NavbarNotch({ depth = 32, offsetX = 32, className }: NavbarNotch
             xmlns="http://www.w3.org/2000/svg"
             preserveAspectRatio="none"
           >
-            {/* Solid fill beneath blur for browsers without backdrop-filter support */}
-            <path d={svgPath} fill="var(--background)" fillOpacity="0.95" />
             {/* Stroke-only path for the border */}
             <path
               d={[
