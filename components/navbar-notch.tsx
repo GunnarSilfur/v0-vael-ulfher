@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
 
 interface NavbarNotchProps {
   depth?: number
@@ -8,7 +9,7 @@ interface NavbarNotchProps {
   className?: string
 }
 
-export function NavbarNotch({ depth = 32, offsetX = 32, className }: NavbarNotchProps) {
+export function NavbarNotch({ depth = 28, offsetX = 36, className }: NavbarNotchProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
 
@@ -28,66 +29,43 @@ export function NavbarNotch({ depth = 32, offsetX = 32, className }: NavbarNotch
     return () => observer.disconnect()
   }, [])
 
-  const height = depth + 4
   const C = width / 2
 
-  // Triangle clip path for the center notch (only the inverted triangle)
+  // Clip path for the triangle notch (in % so it scales)
   const triangleClipPath =
     width > 0
-      ? `polygon(
-          ${((C - offsetX) / width) * 100}% 0%,
-          50% ${(depth / height) * 100}%,
-          ${((C + offsetX) / width) * 100}% 0%
-        )`
+      ? `polygon(${((C - offsetX) / width) * 100}% 0%, 50% 100%, ${((C + offsetX) / width) * 100}% 0%)`
       : undefined
 
-  const svgPath =
-    width > 0
-      ? [
-          `M 0 0`,
-          `L ${C - offsetX} 0`,
-          `L ${C} ${depth}`,
-          `L ${C + offsetX} 0`,
-          `L ${width} 0`,
-          `L ${width} ${height}`,
-          `L 0 ${height}`,
-          `Z`,
-        ].join(" ")
-      : ""
-
   return (
+    // height:0 so it doesn't add height to the header; overflow:visible lets it hang below
     <div
       ref={containerRef}
-      className={className}
-      style={{ width: "100%", height: `${height}px`, position: "relative", lineHeight: 0 }}
+      className={cn("w-full relative", className)}
+      style={{ height: 0, overflow: "visible" }}
       aria-hidden="true"
     >
       {width > 0 && (
         <>
-          {/* Backdrop blur layer clipped to triangle notch */}
+          {/* Backdrop-blur triangle clipped to the notch shape */}
           <div
-            className="absolute inset-0 backdrop-blur supports-[backdrop-filter]:bg-background/60"
-            style={{ clipPath: triangleClipPath }}
+            className="absolute left-0 top-0 w-full backdrop-blur-md supports-[backdrop-filter]:bg-background/60"
+            style={{
+              height: `${depth}px`,
+              clipPath: triangleClipPath,
+            }}
           />
 
-          {/* SVG border stroke */}
+          {/* SVG stroke-only line — no fill */}
           <svg
-            className="absolute inset-0"
+            className="absolute left-0 top-0 pointer-events-none"
             width={width}
-            height={height}
-            viewBox={`0 0 ${width} ${height}`}
+            height={depth}
+            viewBox={`0 0 ${width} ${depth}`}
             xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
           >
-            {/* Stroke-only path for the border */}
             <path
-              d={[
-                `M 0 0`,
-                `L ${C - offsetX} 0`,
-                `L ${C} ${depth}`,
-                `L ${C + offsetX} 0`,
-                `L ${width} 0`,
-              ].join(" ")}
+              d={`M 0 0 L ${C - offsetX} 0 L ${C} ${depth} L ${C + offsetX} 0 L ${width} 0`}
               stroke="hsl(var(--border) / 0.4)"
               strokeWidth="1"
               fill="none"
