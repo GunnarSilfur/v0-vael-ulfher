@@ -117,7 +117,7 @@ export function SiteHeader() {
           </div>
         )}
 
-        <NavbarNotch depth={28} offsetX={36} className="sticky top-16 z-50" />
+        <NavbarNotch depth={28} offsetX={36} className="sticky top-16 z-50" style="max-height:0" />
       </header>
 
       <CartSidebar />
