@@ -20,17 +20,21 @@ function ButtonSvgBorder({
 }) {
   if (width === 0 || height === 0) return null
 
-  // Scale the SVG pattern to fit the button dimensions
-  // Original pattern: roughly 27x8 bounding box
-  const scaleX = width / 27
-  const scaleY = height / 8
-  
-  // Use the smaller scale to maintain proportions
-  const scale = Math.min(scaleX, scaleY)
-  
-  // Center the pattern within the button if needed
-  const offsetX = (width - 27 * scale) / 2
-  const offsetY = (height - 8 * scale) / 2
+  const w = width
+  const h = height
+  const c = h / 2 // Cut depth = half height for the pointed sides
+
+  // Outer path: hexagon with pointed left and right edges
+  // Pattern: top-left corner → top-right corner → right point → bottom-right corner → bottom-left corner → left point → close
+  const outerPath = `M ${c} 0 L ${w - c} 0 L ${w} ${h / 2} L ${w - c} ${h} L ${c} ${h} L 0 ${h / 2} Z`
+
+  // Inner path (1px inset): creates the double-line effect
+  const i = 1.5
+  const innerPath = `M ${c + i} ${i} L ${w - c - i} ${i} L ${w - i} ${h / 2} L ${w - c - i} ${h - i} L ${c + i} ${h - i} L ${i} ${h / 2} Z`
+
+  // Middle path (0.75px inset): finest detail
+  const m = 0.75
+  const middlePath = `M ${c + m} ${m} L ${w - c - m} ${m} L ${w - m} ${h / 2} L ${w - c - m} ${h - m} L ${c + m} ${h - m} L ${m} ${h / 2} Z`
 
   const isDestructive = variant === "destructive"
   const isGhost = variant === "ghost"
@@ -57,40 +61,38 @@ function ButtonSvgBorder({
       xmlns="http://www.w3.org/2000/svg"
       style={{ overflow: "visible" }}
     >
-      <g transform={`translate(${offsetX}, ${offsetY}) scale(${scale})`}>
-        {/* Outermost line - full hexagon shape */}
-        <path
-          d="M 4 0 L 22 0 L 26 4 L 22 8 L 4 8 L 0 4 L 4 0"
-          stroke={strokeColor}
-          strokeOpacity={strokeOpacity}
-          strokeWidth="0.75"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        
-        {/* Middle line - creates depth */}
-        <path
-          d="M -1 4 L 2 1 L 24 1 L 27 4 L 24 7 L 2 7 L -1 4"
-          stroke={strokeColor}
-          strokeOpacity={isGhost ? "0.2" : "0.45"}
-          strokeWidth="0.5"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        
-        {/* Inner line - finest detail */}
-        <path
-          d="M 0 4 L 3 1 L 23 1 L 26 4 L 23 7 L 3 7 L 0 4"
-          stroke={strokeColor}
-          strokeOpacity={isGhost ? "0.15" : "0.3"}
-          strokeWidth="0.4"
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
+      {/* Outermost line - full hexagon shape */}
+      <path
+        d={outerPath}
+        stroke={strokeColor}
+        strokeOpacity={strokeOpacity}
+        strokeWidth="1"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      
+      {/* Middle line - creates depth */}
+      <path
+        d={middlePath}
+        stroke={strokeColor}
+        strokeOpacity={isGhost ? "0.2" : "0.45"}
+        strokeWidth="0.5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      
+      {/* Inner line - finest detail */}
+      <path
+        d={innerPath}
+        stroke={strokeColor}
+        strokeOpacity={isGhost ? "0.15" : "0.3"}
+        strokeWidth="0.5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
