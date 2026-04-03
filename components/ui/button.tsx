@@ -53,7 +53,7 @@ function ButtonSvgBorder({
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0"
+      className="pointer-events-none absolute inset-0 z-10"
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
@@ -71,23 +71,23 @@ function ButtonSvgBorder({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      
+
       {/* Middle line - creates depth */}
       <path
         d={middlePath}
         stroke={strokeColor}
-        strokeOpacity={isGhost ? "0.2" : "0.45"}
+        strokeOpacity={isGhost ? "0.2" : "0.5"}
         strokeWidth="0.5"
         fill="none"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      
+
       {/* Inner line - finest detail */}
       <path
         d={innerPath}
         stroke={strokeColor}
-        strokeOpacity={isGhost ? "0.15" : "0.3"}
+        strokeOpacity={isGhost ? "0.15" : "0.35"}
         strokeWidth="0.5"
         fill="none"
         strokeLinecap="round"
@@ -132,7 +132,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ComponentProps<"button">,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean
 }
 
