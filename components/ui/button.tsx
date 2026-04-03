@@ -135,8 +135,7 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
     const innerRef = React.useRef<HTMLButtonElement | null>(null)
     const [dims, setDims] = React.useState({ w: 0, h: 0 })
 
@@ -163,16 +162,31 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const resolvedVariant = variant ?? "default"
     const showBorder = resolvedVariant !== "link"
 
+    // When asChild is true, we need to wrap content differently
+    // Slot expects a single child, so we wrap in a span container
+    if (asChild) {
+      return (
+        <Slot
+          data-slot="button"
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={setRef}
+          {...props}
+        >
+          {children}
+        </Slot>
+      )
+    }
+
     return (
-      <Comp
+      <button
         data-slot="button"
         className={cn(buttonVariants({ variant, size, className }))}
         ref={setRef}
         {...props}
       >
         {showBorder && <ButtonSvgBorder variant={resolvedVariant} width={dims.w} height={dims.h} />}
-        {props.children}
-      </Comp>
+        {children}
+      </button>
     )
   },
 )
