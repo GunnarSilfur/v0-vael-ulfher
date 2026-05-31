@@ -8,24 +8,19 @@ import { ImageErrorIcon } from "@/components/image-error-icon"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Filter } from "lucide-react"
-import { createClient } from '@/lib/supabase/client'
+import { createClient } from "@/lib/supabase/client"
+import {
+  type DBProduct,
+  type Category,
+  type Material,
+  CATEGORY_LABELS,
+  MATERIAL_LABELS,
+  PRODUCT_COLUMNS,
+  getProductImages,
+} from "@/lib/products"
 
-// Tipo para los productos de Supabase
-interface Product {
-  id: number
-  name: string
-  price: number
-  img_url: string
-  title: string
-  subtitle: string
-  descriptcion: string
-  stock: number
-  created_at: string
-}
-
-// Hook personalizado para obtener productos de Supabase
 function useProducts() {
-  const [products, setProducts] = useState<Product[]>([])
+  const [products, setProducts] = useState<DBProduct[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -33,19 +28,18 @@ function useProducts() {
     async function fetchProducts() {
       try {
         const supabase = createClient()
-
-        const { data: Products, error: queryError } = await supabase
-          .from('Products')
-          .select('*')
+        const { data, error: queryError } = await supabase
+          .from("Products")
+          .select(PRODUCT_COLUMNS)
+          .order("created_at", { ascending: false })
 
         if (queryError) {
           setError(queryError.message)
         } else {
-          setProducts(Products || [])
+          setProducts((data as unknown as DBProduct[]) || [])
         }
       } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Error desconocido'
-        setError(errorMessage)
+        setError(err instanceof Error ? err.message : "Error desconocido")
       } finally {
         setLoading(false)
       }
@@ -57,7 +51,6 @@ function useProducts() {
   return { products, loading, error }
 }
 
-// Componente para manejar imágenes con fallback a X
 function ImageWithFallback({ src, alt, className }: { src: string; alt: string; className: string }) {
   const [imageError, setImageError] = useState(false)
 
@@ -69,11 +62,27 @@ function ImageWithFallback({ src, alt, className }: { src: string; alt: string; 
     )
   }
 
-  return <img src={src} alt={alt} className={className} onError={() => setImageError(true)} />
+  return <img src={src || "/placeholder.svg"} alt={alt} className={className} onError={() => setImageError(true)} />
 }
 
-const CATEGORIES = ["todos", "joyeria", "hidromiel", "armas", "cuero"]
-const MATERIALS = ["todos", "plata", "oro", "acero", "cuero", "bronce"]
+const CATEGORY_OPTIONS: Array<{ value: Category | "all"; label: string }> = [
+  { value: "all", label: "Todas" },
+  { value: "jewelry", label: CATEGORY_LABELS.jewelry },
+  { value: "mead", label: CATEGORY_LABELS.mead },
+  { value: "equipment", label: CATEGORY_LABELS.equipment },
+  { value: "notebooks", label: CATEGORY_LABELS.notebooks },
+]
+
+const MATERIAL_OPTIONS: Array<{ value: Material | "all"; label: string }> = [
+  { value: "all", label: "Todos" },
+  { value: "silver", label: MATERIAL_LABELS.silver },
+  { value: "gold", label: MATERIAL_LABELS.gold },
+  { value: "steel", label: MATERIAL_LABELS.steel },
+  { value: "leather", label: MATERIAL_LABELS.leather },
+  { value: "bronze", label: MATERIAL_LABELS.bronze },
+  { value: "other", label: MATERIAL_LABELS.other },
+]
+
 const PRICE_RANGES = [
   { label: "Todos los Precios", value: "all" },
   { label: "Menos de $50", value: "0-50" },
@@ -82,146 +91,27 @@ const PRICE_RANGES = [
   { label: "Más de $300", value: "300+" },
 ]
 
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Colgante Yggdrasil",
-    price: 89,
-    category: "joyeria",
-    material: "plata",
-    image: "/norse-tree-of-life-pendant-silver-necklace.jpg",
-    handmade: true,
-  },
-  {
-    id: 2,
-    name: "Hacha Berserker",
-    price: 349,
-    category: "armas",
-    material: "acero",
-    image: "/hand-forged-viking-bearded-axe-damascus-steel.jpg",
-    handmade: true,
-  },
-  {
-    id: 3,
-    name: "Hidromiel de Odín",
-    price: 45,
-    category: "hidromiel",
-    material: "miel",
-    image: "/premium-mead-bottle-with-viking-label.jpg",
-    handmade: true,
-  },
-  {
-    id: 4,
-    name: "Anillo Mjolnir",
-    price: 129,
-    category: "joyeria",
-    material: "plata",
-    image: "/thor-hammer-mjolnir-silver-ring.jpg",
-    handmade: true,
-  },
-  {
-    id: 5,
-    name: "Brazalete Rúnico",
-    price: 75,
-    category: "cuero",
-    material: "cuero",
-    image: "/leather-viking-bracer-with-carved-runes.jpg",
-    handmade: true,
-  },
-  {
-    id: 6,
-    name: "Cuchillo Seax",
-    price: 189,
-    category: "armas",
-    material: "acero",
-    image: "/viking-seax-knife-with-carved-handle.jpg",
-    handmade: true,
-  },
-  {
-    id: 7,
-    name: "Torques Valkyria",
-    price: 249,
-    category: "joyeria",
-    material: "oro",
-    image: "/norse-gold-torc-neck-ring.jpg",
-    handmade: true,
-  },
-  {
-    id: 8,
-    name: "Hidromiel Clásico",
-    price: 38,
-    category: "hidromiel",
-    material: "miel",
-    image: "/traditional-honey-mead-bottle.jpg",
-    handmade: true,
-  },
-  {
-    id: 9,
-    name: "Cinturón Vikingo",
-    price: 95,
-    category: "cuero",
-    material: "cuero",
-    image: "/viking-leather-belt-with-bronze-buckle.jpg",
-    handmade: true,
-  },
-  {
-    id: 10,
-    name: "Colgante Valknut",
-    price: 79,
-    category: "joyeria",
-    material: "bronce",
-    image: "/valknut-bronze-pendant-necklace.jpg",
-    handmade: true,
-  },
-  {
-    id: 11,
-    name: "Hacha de Guerra",
-    price: 425,
-    category: "armas",
-    material: "acero",
-    image: "/viking-war-axe-hand-forged.jpg",
-    handmade: true,
-  },
-  {
-    id: 12,
-    name: "Hidromiel Especiado",
-    price: 52,
-    category: "hidromiel",
-    material: "miel",
-    image: "/spiced-mead-bottle-with-nordic-design.jpg",
-    handmade: true,
-  },
-]
-
 export default function ShopPage() {
-  const { products: supabaseProducts, loading, error } = useProducts()
-  const [selectedCategory, setSelectedCategory] = useState("todos")
-  const [selectedMaterial, setSelectedMaterial] = useState("todos")
+  const { products, loading, error } = useProducts()
+  const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all")
+  const [selectedMaterial, setSelectedMaterial] = useState<Material | "all">("all")
   const [selectedPrice, setSelectedPrice] = useState("all")
   const [handmadeOnly, setHandmadeOnly] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
 
-  // Convertir productos de Supabase al formato esperado, usar datos locales si no hay conexión
-  const displayProducts = supabaseProducts.length > 0 ? supabaseProducts.map(p => ({
-    id: p.id,
-    name: p.name || p.title,
-    price: p.price,
-    category: "todos",
-    material: "todos",
-    image: p.img_url,
-    handmade: true,
-  })) : PRODUCTS
+  const filteredProducts = products.filter((product) => {
+    if (selectedCategory !== "all" && product.category !== selectedCategory) return false
+    if (selectedMaterial !== "all" && product.material !== selectedMaterial) return false
+    if (handmadeOnly && !product.handcrafted) return false
 
-  const filteredProducts = displayProducts.filter((product) => {
-    if (selectedCategory !== "todos" && product.category !== selectedCategory) return false
-    if (selectedMaterial !== "todos" && product.material !== selectedMaterial) return false
-    if (handmadeOnly && !product.handmade) return false
-
+    const price = product.price ?? 0
     if (selectedPrice !== "all") {
-      const [min, max] = selectedPrice
-        .split("-")
-        .map((v) => (v === "+" ? Number.POSITIVE_INFINITY : Number.parseInt(v)))
-      if (product.price < min || product.price > max) return false
+      if (selectedPrice === "300+") {
+        if (price < 300) return false
+      } else {
+        const [min, max] = selectedPrice.split("-").map((v) => Number.parseInt(v))
+        if (price < min || price > max) return false
+      }
     }
 
     return true
@@ -252,7 +142,6 @@ export default function ShopPage() {
 
         <section className="py-12">
           <div className="container w-full max-w-screen-2xl mx-auto px-8">
-            {/* Estado de carga y errores */}
             {loading && (
               <div className="text-center py-12">
                 <p className="text-muted-foreground">Cargando productos...</p>
@@ -261,11 +150,10 @@ export default function ShopPage() {
             {error && (
               <div className="text-center py-12 mb-6 p-4 bg-destructive/10 rounded">
                 <p className="text-destructive">Error al cargar los productos: {error}</p>
-                <p className="text-sm text-muted-foreground mt-2">Mostrando productos locales</p>
               </div>
             )}
 
-            {!loading && (
+            {!loading && !error && (
               <div className="flex gap-8">
                 {/* Filters Sidebar - Desktop */}
                 <aside className="hidden lg:block w-64 flex-shrink-0">
@@ -273,16 +161,17 @@ export default function ShopPage() {
                     <div>
                       <h3 className="font-semibold mb-3">Categoría</h3>
                       <div className="space-y-2">
-                        {CATEGORIES.map((cat) => (
+                        {CATEGORY_OPTIONS.map((cat) => (
                           <button
-                            key={cat}
-                            onClick={() => setSelectedCategory(cat)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedCategory === cat
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                              }`}
+                            key={cat.value}
+                            onClick={() => setSelectedCategory(cat.value)}
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
+                              selectedCategory === cat.value
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                           >
-                            {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                            {cat.label}
                           </button>
                         ))}
                       </div>
@@ -291,16 +180,17 @@ export default function ShopPage() {
                     <div>
                       <h3 className="font-semibold mb-3">Material</h3>
                       <div className="space-y-2">
-                        {MATERIALS.map((mat) => (
+                        {MATERIAL_OPTIONS.map((mat) => (
                           <button
-                            key={mat}
-                            onClick={() => setSelectedMaterial(mat)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedMaterial === mat
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                              }`}
+                            key={mat.value}
+                            onClick={() => setSelectedMaterial(mat.value)}
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
+                              selectedMaterial === mat.value
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                           >
-                            {mat.charAt(0).toUpperCase() + mat.slice(1)}
+                            {mat.label}
                           </button>
                         ))}
                       </div>
@@ -313,10 +203,11 @@ export default function ShopPage() {
                           <button
                             key={range.value}
                             onClick={() => setSelectedPrice(range.value)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedPrice === range.value
-                              ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                              }`}
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
+                              selectedPrice === range.value
+                                ? "bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                            }`}
                           >
                             {range.label}
                           </button>
@@ -354,16 +245,17 @@ export default function ShopPage() {
                       <div>
                         <h3 className="font-semibold mb-3">Categoría</h3>
                         <div className="flex flex-wrap gap-2">
-                          {CATEGORIES.map((cat) => (
+                          {CATEGORY_OPTIONS.map((cat) => (
                             <button
-                              key={cat}
-                              onClick={() => setSelectedCategory(cat)}
-                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedCategory === cat
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                                }`}
+                              key={cat.value}
+                              onClick={() => setSelectedCategory(cat.value)}
+                              className={`px-3 py-1 rounded text-sm transition-colors ${
+                                selectedCategory === cat.value
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
                             >
-                              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                              {cat.label}
                             </button>
                           ))}
                         </div>
@@ -372,16 +264,17 @@ export default function ShopPage() {
                       <div>
                         <h3 className="font-semibold mb-3">Material</h3>
                         <div className="flex flex-wrap gap-2">
-                          {MATERIALS.map((mat) => (
+                          {MATERIAL_OPTIONS.map((mat) => (
                             <button
-                              key={mat}
-                              onClick={() => setSelectedMaterial(mat)}
-                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedMaterial === mat
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted text-muted-foreground"
-                                }`}
+                              key={mat.value}
+                              onClick={() => setSelectedMaterial(mat.value)}
+                              className={`px-3 py-1 rounded text-sm transition-colors ${
+                                selectedMaterial === mat.value
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-muted text-muted-foreground"
+                              }`}
                             >
-                              {mat.charAt(0).toUpperCase() + mat.slice(1)}
+                              {mat.label}
                             </button>
                           ))}
                         </div>
@@ -429,11 +322,11 @@ export default function ShopPage() {
                           <Card className="overflow-hidden hover:border-primary/50 transition-all duration-300">
                             <div className="aspect-[4/5] relative overflow-hidden">
                               <ImageWithFallback
-                                src={product.image || "/placeholder.svg"}
-                                alt={product.name}
+                                src={getProductImages(product)[0]}
+                                alt={product.name ?? "Producto"}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               />
-                              {product.handmade && (
+                              {product.handcrafted && (
                                 <div className="absolute top-3 right-3 px-2 py-1 bg-primary text-primary-foreground text-xs rounded">
                                   Hecho a Mano
                                 </div>
@@ -441,7 +334,9 @@ export default function ShopPage() {
                             </div>
                             <div className="p-4">
                               <h3 className="font-semibold mb-1">{product.name}</h3>
-                              <p className="text-sm text-muted-foreground mb-2 capitalize">{product.category}</p>
+                              <p className="text-sm text-muted-foreground mb-2">
+                                {product.category ? CATEGORY_LABELS[product.category] : ""}
+                              </p>
                               <p className="text-primary font-semibold">${product.price}</p>
                             </div>
                           </Card>
