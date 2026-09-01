@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ShoppingCart, Menu, X } from "lucide-react"
+import { ShoppingCart, Menu, X, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { useCartStore } from "@/lib/cart-store"
@@ -56,6 +56,12 @@ export function SiteHeader() {
           </div>
 
           <div className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="icon" aria-label="Iniciar sesión">
+              <Link href="/auth/login">
+                <UserRound className="h-5 w-5" />
+              </Link>
+            </Button>
+
             <Button variant="ghost" size="icon" className="relative" onClick={toggleCart}>
               <ShoppingCart className="h-5 w-5" />
               <span className="sr-only">Carrito de compras</span>

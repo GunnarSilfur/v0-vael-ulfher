@@ -32,11 +32,14 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Protect the account area only. Shop and guest checkout remain public.
-  if (request.nextUrl.pathname.startsWith("/account") && !user) {
+  const protectedPaths = ["/shop", "/product", "/cart", "/checkout"]
+  const isProtected = protectedPaths.some((path) => request.nextUrl.pathname.startsWith(path))
+
+  if (isProtected && !user) {
     const url = request.nextUrl.clone()
     url.pathname = "/auth/login"
-    url.searchParams.set("redirect", request.nextUrl.pathname)
+    url.search = ""
+    url.searchParams.set("redirect", `${request.nextUrl.pathname}${request.nextUrl.search}`)
     return NextResponse.redirect(url)
   }
 
