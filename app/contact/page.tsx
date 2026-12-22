@@ -145,9 +145,9 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Visítanos</h3>
-                        <p className="text-sm text-muted-foreground">Sala de Herencia Vikinga</p>
-                        <p className="text-sm text-muted-foreground">1234 Norse Way</p>
-                        <p className="text-sm text-muted-foreground">Uppsala, Suecia</p>
+                        <p className="text-sm text-muted-foreground">Jardín del Edén</p>
+                        <p className="text-sm text-muted-foreground">Ciudad Universitaria</p>
+                        <p className="text-sm text-muted-foreground">CDMX</p>
                       </div>
                     </div>
 
@@ -157,8 +157,8 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Envíanos un Correo</h3>
-                        <p className="text-sm text-muted-foreground">info@nordr.com</p>
-                        <p className="text-sm text-muted-foreground">shop@nordr.com</p>
+                        <p className="text-sm text-muted-foreground">***@.com</p>
+                        <p className="text-sm text-muted-foreground">***@.com</p>
                       </div>
                     </div>
 
@@ -168,7 +168,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Llámanos</h3>
-                        <p className="text-sm text-muted-foreground">+46 18 123 4567</p>
+                        <p className="text-sm text-muted-foreground">+55 **** ****</p>
                         <p className="text-sm text-muted-foreground">Lun-Vie: 9am-6pm CET</p>
                       </div>
                     </div>
@@ -179,9 +179,8 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Horario de Taller</h3>
-                        <p className="text-sm text-muted-foreground">Martes-Viernes: 10am-7pm</p>
-                        <p className="text-sm text-muted-foreground">Sábado: 9am-5pm</p>
-                        <p className="text-sm text-muted-foreground">Domingo-Lunes: Cerrado</p>
+                        <p className="text-sm text-muted-foreground">Sábado: 9:45am-10am</p>
+                        <p className="text-sm text-muted-foreground">Domingo-Viernes: Cerrado</p>
                       </div>
                     </div>
                   </div>
