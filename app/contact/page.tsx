@@ -158,7 +158,6 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-semibold mb-1">Envíanos un Correo</h3>
                         <p className="text-sm text-muted-foreground">***@.com</p>
-                        <p className="text-sm text-muted-foreground">***@.com</p>
                       </div>
                     </div>
 
