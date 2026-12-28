@@ -103,6 +103,8 @@ export default function ShopPage() {
     if (selectedCategory !== "all" && product.category !== selectedCategory) return false
     if (selectedMaterial !== "all" && product.material !== selectedMaterial) return false
     if (handmadeOnly && !product.handcrafted) return false
+    if (product.price === null || product.price === undefined) return false
+    if (product.inStock === false) return false
 
     const price = product.price ?? 0
     if (selectedPrice !== "all") {
@@ -165,11 +167,10 @@ export default function ShopPage() {
                           <button
                             key={cat.value}
                             onClick={() => setSelectedCategory(cat.value)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                              selectedCategory === cat.value
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedCategory === cat.value
                                 ? "bg-primary text-primary-foreground"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
+                              }`}
                           >
                             {cat.label}
                           </button>
@@ -184,11 +185,10 @@ export default function ShopPage() {
                           <button
                             key={mat.value}
                             onClick={() => setSelectedMaterial(mat.value)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                              selectedMaterial === mat.value
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedMaterial === mat.value
                                 ? "bg-primary text-primary-foreground"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
+                              }`}
                           >
                             {mat.label}
                           </button>
@@ -203,11 +203,10 @@ export default function ShopPage() {
                           <button
                             key={range.value}
                             onClick={() => setSelectedPrice(range.value)}
-                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${
-                              selectedPrice === range.value
+                            className={`block w-full text-left px-3 py-2 rounded text-sm transition-colors ${selectedPrice === range.value
                                 ? "bg-primary text-primary-foreground"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                            }`}
+                              }`}
                           >
                             {range.label}
                           </button>
@@ -249,11 +248,10 @@ export default function ShopPage() {
                             <button
                               key={cat.value}
                               onClick={() => setSelectedCategory(cat.value)}
-                              className={`px-3 py-1 rounded text-sm transition-colors ${
-                                selectedCategory === cat.value
+                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedCategory === cat.value
                                   ? "bg-primary text-primary-foreground"
                                   : "bg-muted text-muted-foreground"
-                              }`}
+                                }`}
                             >
                               {cat.label}
                             </button>
@@ -268,11 +266,10 @@ export default function ShopPage() {
                             <button
                               key={mat.value}
                               onClick={() => setSelectedMaterial(mat.value)}
-                              className={`px-3 py-1 rounded text-sm transition-colors ${
-                                selectedMaterial === mat.value
+                              className={`px-3 py-1 rounded text-sm transition-colors ${selectedMaterial === mat.value
                                   ? "bg-primary text-primary-foreground"
                                   : "bg-muted text-muted-foreground"
-                              }`}
+                                }`}
                             >
                               {mat.label}
                             </button>
