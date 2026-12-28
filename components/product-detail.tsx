@@ -97,9 +97,8 @@ export function ProductDetail({ product }: { product: DBProduct }) {
                   <button
                     key={idx}
                     onClick={() => setSelectedImage(idx)}
-                    className={`aspect-square rounded overflow-hidden border-2 transition-colors ${
-                      selectedImage === idx ? "border-primary" : "border-transparent"
-                    }`}
+                    className={`aspect-square rounded overflow-hidden border-2 transition-colors ${selectedImage === idx ? "border-primary" : "border-transparent"
+                      }`}
                   >
                     <ImageWithFallback
                       src={img}
@@ -177,7 +176,7 @@ export function ProductDetail({ product }: { product: DBProduct }) {
                   </button>
                   <span className="px-6 py-2 border-x border-border">{quantity}</span>
                   <button
-                    onClick={() => setQuantity(quantity + 1)}
+                    onClick={() => setQuantity(prev => Math.min(prev + 1, product.stock))}
                     className="px-4 py-2 hover:bg-muted transition-colors"
                   >
                     +
