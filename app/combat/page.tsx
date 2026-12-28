@@ -276,8 +276,8 @@ export default function CombatPage() {
                       <h3 className="text-xl font-semibold">Ubicación</h3>
                     </div>
                     <p className="text-muted-foreground mb-2">Sala de Entrenamiento de Herencia Vikinga</p>
-                    <p className="text-muted-foreground">1234 Norse Way</p>
-                    <p className="text-muted-foreground mb-4">Uppsala, Suecia</p>
+                    <p className="text-muted-foreground">Jardín del Edén</p>
+                    <p className="text-muted-foreground mb-4">Ciudad Universitaria</p>
                     <Button variant="outline" asChild>
                       <Link href="/contact">Obtener Indicaciones</Link>
                     </Button>
