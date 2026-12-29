@@ -89,32 +89,25 @@ const INSTRUCTORS = [
 ]
 
 const WORKSHOPS = [
-  {
-    name: "Herrería: Forja un Cuchillo",
-    duration: "Día Completo (8 horas)",
-    price: "$350",
-    description:
-      "Aprende herrería tradicional y forja tu propio cuchillo Seax estilo vikingo desde acero en bruto bajo supervisión experta.",
-    image: "/blacksmith-workshop-forging-knife.jpg",
-  },
+
   {
     name: "Trabajo en Cuero: Crea un Cinturón",
-    duration: "4 horas",
-    price: "$125",
+    duration: "2 horas",
+    price: "$100",
     description: "Crea tu propio cinturón de cuero estilo medieval con diseños grabados a mano y hebilla de bronce personalizada.",
     image: "/leatherworking-workshop-crafting-belt.jpg",
   },
   {
     name: "Talla de Runas y Mitología Nórdica",
-    duration: "3 horas",
-    price: "$85",
+    duration: "1 horas",
+    price: "$50",
     description: "Aprende el alfabeto rúnico Elder Futhark, talla tu propio conjunto de runas y explora la cosmología nórdica.",
     image: "/rune-carving-workshop-elder-futhark.jpg",
   },
   {
     name: "Pintura de Escudos y Decoración",
-    duration: "4 horas",
-    price: "$115",
+    duration: "1 horas",
+    price: "$0,00",
     description: "Diseña y pinta tu propio escudo redondo vikingo con patrones auténticos y técnicas históricas.",
     image: "/shield-painting-workshop-viking-designs.jpg",
   },
