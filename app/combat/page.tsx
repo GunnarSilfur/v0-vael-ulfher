@@ -28,9 +28,9 @@ const CLASSES = [
   {
     name: "Fundamentos de Combate Vikingo",
     level: "Principiante",
-    duration: "90 minutos",
-    price: "$45",
-    schedule: "Martes y Jueves, 19:00",
+    duration: "2 horas",
+    price: "$0,00",
+    schedule: "Sábados 2 de enero, 10:00",
     description:
       "Aprende los conceptos básicos de técnicas de combate de la era vikinga incluyendo trabajo con hachas, tácticas de escudo y posiciones de combate históricas.",
     image: "/viking-combat-beginner-class-shield-training.jpg",
@@ -39,8 +39,8 @@ const CLASSES = [
     name: "HEMA Espada Larga",
     level: "Intermedio",
     duration: "2 horas",
-    price: "$55",
-    schedule: "Miércoles y Sábados, 18:00",
+    price: "$0,00",
+    schedule: "Sábados 9 de enero, 10:00",
     description:
       "Técnicas de Artes Marciales Históricas Europeas basadas en manuales de combate medieval y tratados antiguos.",
     image: "/hema-longsword-sparring-training.jpg",
@@ -48,9 +48,9 @@ const CLASSES = [
   {
     name: "Combate con Hacha y Escudo",
     level: "Intermedio",
-    duration: "90 minutos",
-    price: "$50",
-    schedule: "Lunes y Viernes, 19:30",
+    duration: "2 horas",
+    price: "$0,00",
+    schedule: "Sábados 16 de enero, 10:00",
     description:
       "Domina el icónico estilo de combate vikingo combinando hacha barbada y escudo redondo en escenarios de combate auténticos.",
     image: "/viking-axe-shield-combat-training.jpg",
@@ -59,8 +59,8 @@ const CLASSES = [
     name: "Esgrima Medieval",
     level: "Todos los Niveles",
     duration: "2 horas",
-    price: "$55",
-    schedule: "Sábados, 10:00",
+    price: "$0,00",
+    schedule: "Sábados 23 de enero, 10:00",
     description:
       "Entrenamiento integral de espada cubriendo espada de armar, messer y técnicas de sable de varias tradiciones medievales.",
     image: "/medieval-sword-combat-class.jpg",
