@@ -27,99 +27,37 @@ function ImageWithFallback({ src, alt, className }: { src: string; alt: string; 
 const EVENTOS_PROXIMOS = [
   {
     nombre: "Festival de Invierno Vikingo",
-    fecha: "15-17 de Diciembre, 2024",
-    ubicacion: "Valle de los Ancestros, Uppsala",
+    fecha: "12-13 de Diciembre, 2026",
+    ubicacion: "Valle del silencio, la marquesa",
     categoria: "Festival",
     imagen: "/festival-vikingo-invierno-mercado-nevado.jpg",
     descripcion:
       "Celebra el solsticio de invierno con tres días de festejos nórdicos: mercado artesanal, banquetes con hidromiel, música tradicional y recreaciones históricas.",
-    precio: "€35 (Pase completo)",
-    capacidad: "500 asistentes",
+    precio: "$350 (Pase completo)",
+    capacidad: "20 Boletos",
     destacado: true,
   },
   {
     nombre: "Torneo de Combate: Hachas y Escudos",
-    fecha: "8 de Enero, 2025",
+    fecha: "9 de Enero, 2027",
     ubicacion: "Arena de Entrenamiento VÆL ULFHER",
     categoria: "Competición",
     imagen: "/torneo-combate-vikingo-arena.jpg",
     descripcion:
       "Competición de combate histórico con hachas y escudos. Categorías principiante, intermedio y avanzado. Premios en oro y armas forjadas a mano.",
-    precio: "€20 entrada / €50 participación",
-    capacidad: "30 competidores, 200 espectadores",
+    precio: "$0,00",
+    capacidad: "",
     destacado: true,
-  },
-  {
-    nombre: "Noche de Sagas y Leyendas",
-    fecha: "20 de Enero, 2025",
-    ubicacion: "Salón del Hidromiel",
-    categoria: "Cultural",
-    imagen: "/noche-sagas-vikingos-hoguera.jpg",
-    descripcion:
-      "Una noche íntima alrededor del fuego escuchando las antiguas sagas nórdicas narradas por expertos en mitología. Incluye degustación de hidromiel.",
-    precio: "€25",
-    capacidad: "60 asistentes",
-    destacado: false,
-  },
-  {
-    nombre: "Taller: Forja tu Propia Espada",
-    fecha: "3-4 de Febrero, 2025",
-    ubicacion: "Forja de Magnus",
-    categoria: "Taller",
-    imagen: "/taller-forja-espada-vikinga-fuego.jpg",
-    descripcion:
-      "Experiencia de dos días forjando tu propia espada vikinga desde el acero bruto. Aprende técnicas ancestrales de herrería con el maestro Magnus.",
-    precio: "€450 (Incluye materiales)",
-    capacidad: "8 participantes",
-    destacado: true,
-  },
-  {
-    nombre: "Mercado Vikingo Primaveral",
-    fecha: "15-16 de Marzo, 2025",
-    ubicacion: "Plaza del Pueblo Antiguo",
-    categoria: "Mercado",
-    imagen: "/mercado-vikingo-primavera-tiendas.jpg",
-    descripcion:
-      "Mercado tradicional con artesanos de toda Escandinavia. Joyería, armas, cuero, textiles, alimentos y más. Demostraciones en vivo de oficios antiguos.",
-    precio: "Entrada gratuita",
-    capacidad: "Ilimitado",
-    destacado: false,
-  },
-  {
-    nombre: "Ritual del Equinoccio de Primavera",
-    fecha: "21 de Marzo, 2025",
-    ubicacion: "Círculo de Piedras Sagradas",
-    categoria: "Ceremonia",
-    imagen: "/ritual-equinoccio-circulo-piedras.jpg",
-    descripcion:
-      "Celebración del renacimiento de la luz con rituales tradicionales nórdicos, ofrendas a los dioses y música ritual. Evento familiar y respetuoso.",
-    precio: "€15",
-    capacidad: "100 asistentes",
-    destacado: false,
   },
 ]
 
 const EVENTOS_RECURRENTES = [
   {
-    nombre: "Banquete de Guerreros",
-    frecuencia: "Primer viernes de cada mes",
-    descripcion:
-      "Cena comunal estilo vikingo con hidromiel, carne asada y camaradería. Música en vivo y narración de historias.",
-    icono: Flame,
-  },
-  {
     nombre: "Entrenamiento Abierto",
-    frecuencia: "Todos los domingos, 10:00-14:00",
+    frecuencia: "Todos los sábados, 10:00-12:00",
     descripcion:
       "Sesión de combate y entrenamiento abierta a todos los niveles. Trae tu propio equipo o usa el nuestro.",
     icono: Sword,
-  },
-  {
-    nombre: "Círculo de Artesanos",
-    frecuencia: "Miércoles alternos, 18:00-21:00",
-    descripcion:
-      "Reúnete con artesanos locales para compartir técnicas, trabajar en proyectos y aprender oficios antiguos.",
-    icono: Users,
   },
 ]
 
